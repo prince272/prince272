@@ -1068,23 +1068,6 @@ pre {
   }
 }
 
-@view-transition {
-  navigation: auto;
-}
-::view-transition-group(*) {
-  animation-duration: 220ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-  .cover {
-    view-transition-name: none !important;
-  }
-}
-
 /* Keep Rhea's compact controls easy to use with a thumb. */
 [data-slot="button"],
 [data-slot="toggle-group-item"] {

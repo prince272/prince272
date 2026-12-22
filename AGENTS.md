@@ -14,7 +14,7 @@ Codex can discover these [project skills](https://developers.openai.com/codex/sk
 
 ## Change the source
 
-Use the shadcn [Rhea preset](https://ui.shadcn.com/create?preset=b27GcrRo) with Radix, Neutral base, theme and chart values, Inter and Lucide. Keep the interface neutral and the day and night coast, social artwork and project covers in full color. Use only real portraits and project captures. Preserve 44–48 px targets when adjusting control density.
+Use the shadcn [Rhea preset](https://ui.shadcn.com/create?preset=b27GcrRo) with Radix, Neutral base, theme and chart values, Inter and Lucide. Keep the interface neutral and the warm sunset and charcoal night coast, social artwork and project covers in full color. Use only real portraits and project captures. Preserve 44–48 px targets when adjusting control density.
 
 - Edit public facts in `config/facts.json`. Preserve project slugs and the CV URL. Check each proof link signed out. Keep education in progress until official conferral.
 - The Next.js App Router lives in `app/`. Reuse `components/`, the Inter typography and tokens in `app/globals.css`, Lucide icons, the Radix-based shadcn sheet and `next-themes`.

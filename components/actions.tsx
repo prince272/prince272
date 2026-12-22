@@ -84,8 +84,7 @@ export function Ripple() {
   );
 }
 export function Template() {
-  const [web, w] = useState(false),
-    [mobile, m] = useState(false);
+  const [clients, setClients] = useState<string[]>([]);
   return (
     <div className="demo">
       <ToggleGroup
@@ -94,10 +93,8 @@ export function Template() {
         type="multiple"
         variant="outline"
         size="lg"
-        onValueChange={(values) => {
-          w(values.includes("web"));
-          m(values.includes("mobile"));
-        }}
+        value={clients}
+        onValueChange={setClients}
       >
         <ToggleGroupItem value="web">Next.js</ToggleGroupItem>
         <ToggleGroupItem value="mobile">Expo</ToggleGroupItem>
@@ -105,8 +102,8 @@ export function Template() {
       <pre aria-live="polite">
         {[
           "Example.WebApi",
-          web && "Example.NextApp",
-          mobile && "Example.ExpoApp",
+          clients.includes("web") && "Example.NextApp",
+          clients.includes("mobile") && "Example.ExpoApp",
         ]
           .filter(Boolean)
           .join("\n")}

@@ -5,7 +5,6 @@ export function Cover({ p, eager = false }: { p: Project; eager?: boolean }) {
   return (
     <img
       className="cover"
-      style={{ viewTransitionName: "art-" + p.slug }}
       alt={p.alt}
       width="1200"
       height="720"
