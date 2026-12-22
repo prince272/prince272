@@ -52,9 +52,20 @@ test("the coast stops scheduling frames offscreen, while paused and on unmount",
     },
   };
   let visible = false;
+  const birds = [];
   const gradient = { addColorStop() {} };
   const brush = new Proxy(
     {
+      clearRect() {
+        birds.length = 0;
+      },
+      translate(x, y) {
+        this.position = [x, y];
+      },
+      // Each gull draws its body in the local coordinate system of its wings.
+      ellipse() {
+        birds.push(this.position);
+      },
       createLinearGradient: () => gradient,
       createRadialGradient: () => gradient,
     },
@@ -78,9 +89,16 @@ test("the coast stops scheduling frames offscreen, while paused and on unmount",
     sync();
     sync();
     assert.equal(pending.size, 1);
+    const previous = birds.slice();
+    assert.equal(previous.length, 6);
     for (const callback of [...pending]) {
       pending.delete(callback);
       callback(performance.now() + 50);
+    }
+    assert.equal(birds.length, previous.length);
+    for (const [index, [x, y]] of birds.entries()) {
+      assert(Number.isFinite(x) && Number.isFinite(y));
+      assert(x < previous[index][0], `Gull ${index + 1} did not advance`);
     }
     assert.equal(pending.size, 1);
     root.dataset.motion = "paused";

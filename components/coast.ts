@@ -49,45 +49,71 @@ function beacon(c: Brush, t: number, night: boolean) {
   c.restore();
 }
 
-function flock(c: Brush, t: number, night: boolean) {
-  // The flock banks over the rocks. The outer wing lags the shoulder,
-  // folding a little during recovery and extending between wing beats.
-  for (let i = 0; i < 4; i++) {
-    const progress = unit(t / 18 + 0.26 - i * 0.055);
-    const x = 1280 - progress * 610;
-    const y =
-      151 + sin(progress * turn + i * 0.55) * 34 + progress * 126 - i * 14;
-    const beat = t * (3.4 + 0.13 * i) * turn + i * 2;
-    const effort = 0.5 + 0.5 * sin(t * 1.8 + i);
-    const elbow = -6 + effort * 5 * sin(beat);
-    const tip = -3 + effort * 12 * sin(beat - 0.82);
-    const span = 18 - effort * 3 * cos(beat);
-    const size = [0.95, 0.7, 1.08, 0.56][i];
+// Project each bird separately. A turn is wider at the outer wing, and the
+// wingtip follows the shoulder through the stroke. Long glides separate the
+// bursts of flapping. Keep the flight paths clear of the reading column.
+const flights = [
+  { phase: 0.24, height: 182, size: 0.89, period: 14 },
+  { phase: 0.14, height: 157, size: 0.66, period: 14.6 },
+  { phase: 0.62, height: 205, size: 1.04, period: 12.8 },
+  { phase: 0.73, height: 140, size: 0.64, period: 16.3 },
+  { phase: 0.49, height: 116, size: 0.49, period: 17.4 },
+  { phase: 0.09, height: 235, size: 0.57, period: 16.1 },
+];
+
+function flock(c: Brush, t: number, night: boolean, limit: number) {
+  for (const [i, bird] of flights.entries()) {
+    const p = unit(t / bird.period + bird.phase);
+    const x = 1320 - (1320 - limit) * p;
+    const y = bird.height + sin(p * turn + i * 0.82) * 36 + p * 51;
+    const beat = t * (2.65 + bird.size * 0.44) * turn + i * 1.7;
+    const effort = 0.1 + 0.9 * Math.max(0, sin(t * 1.7 + i * 3)) ** 2;
+    const bend = effort * sin(beat);
+    const tip = effort * sin(beat - 0.93);
+    const bank = 0.27 * sin(p * turn + i * 0.4) + 0.1 * cos(t * 0.84 + i);
     c.save();
-    c.globalAlpha = 0.92 * Math.min(1, progress * 7, (1 - progress) * 7);
-    c.translate(x, y + sin(beat + 1) * effort + 6 * cos(t + i));
-    c.rotate(0.17 * cos(t * 0.8 + i) - 0.14);
-    c.scale(size, size);
-    c.fillStyle = night ? "#ffdfac" : "#5d4430";
+    c.globalAlpha = (0.64 + bird.size * 0.28) * Math.min(1, p * 9, (1 - p) * 9);
+    c.translate(x, y + sin(beat + 1) * effort + 5 * cos(t + i));
+    c.rotate(bank);
+    c.scale(bird.size, bird.size);
+    for (const side of [-1, 1]) {
+      c.save();
+      c.scale(side * (1 + bank * side * 0.48), 1);
+      const elbow = -6.4 + bend * 7;
+      const wing = 20 - 2.1 * cos(beat) * effort;
+      const feather = -2 + tip * 15 + side * bank * 5;
+      c.beginPath();
+      c.moveTo(-0.5, 1);
+      c.quadraticCurveTo(7, elbow - 3, 11, elbow);
+      c.quadraticCurveTo(15, elbow + 0.35, wing, feather);
+      c.quadraticCurveTo(11, elbow + 2, 9, elbow + 3.4);
+      c.lineTo(2, 3);
+      c.lineTo(-0.5, 2);
+      c.closePath();
+      c.fillStyle = night ? "#f1c48a" : "#825735";
+      c.fill();
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(7, elbow - 3, 11, elbow);
+      c.quadraticCurveTo(15, elbow + 0.35, wing, feather);
+      c.strokeStyle = night ? "#fff3d6" : "#ffedd3";
+      c.lineWidth = 1.5;
+      c.stroke();
+      c.beginPath();
+      c.moveTo(wing, feather);
+      c.lineTo(wing - 4, feather * 0.55 + elbow * 0.45);
+      c.strokeStyle = night ? "#996944" : "#51321f";
+      c.lineWidth = 1;
+      c.stroke();
+      c.restore();
+    }
+    c.fillStyle = night ? "#ffe8bf" : "#653815";
     c.beginPath();
-    c.moveTo(-span, tip);
-    c.quadraticCurveTo(-9, elbow - 5, 0, -1);
-    c.quadraticCurveTo(8, elbow - 4, span, tip + 1);
-    c.quadraticCurveTo(9, elbow, 2, 2);
-    c.lineTo(-2, 2);
-    c.quadraticCurveTo(-9, elbow, -span, tip);
+    c.ellipse(0, 1.35, 2.2, 1.85, 0, 0, turn);
     c.fill();
-    c.strokeStyle = night ? "#fff4e0" : "#fffbeb";
-    c.lineWidth = 1.15;
-    c.beginPath();
-    c.moveTo(-span, tip);
-    c.quadraticCurveTo(-9, elbow - 5, 0, -1);
-    c.quadraticCurveTo(8, elbow - 4, span, tip + 1);
-    c.stroke();
     c.restore();
   }
 }
-
 function surf(c: Brush, t: number, night: boolean) {
   c.save();
   // Keep moving highlights below the rock line and clear of the beached boats.
@@ -178,14 +204,15 @@ export function coastScene(canvas: HTMLCanvasElement) {
   let elapsed = 0,
     frame = 0,
     last = 0;
-  let night = false;
+  let night = false,
+    limit = 800;
   function render() {
     c.save();
     c.resetTransform();
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.restore();
     beacon(c, elapsed, night);
-    flock(c, elapsed, night);
+    flock(c, elapsed, night, limit);
     surf(c, elapsed, night);
   }
   function resize() {
@@ -212,6 +239,7 @@ export function coastScene(canvas: HTMLCanvasElement) {
       .map(parseFloat);
     const dx = ((w - width * ratio) * position[0]) / 100 - left * ratio;
     const dy = ((h - 600 * ratio) * position[1]) / 100;
+    limit = ((phone ? -15 : w * 0.55) - dx) / ratio;
     c.setTransform(
       density * ratio,
       0,
