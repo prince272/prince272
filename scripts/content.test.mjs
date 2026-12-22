@@ -1,0 +1,102 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { profile } from "./readme.mjs";
+import { education } from "../components/education.ts";
+const read = (path) => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
+const f = JSON.parse(read("config/facts.json"));
+function validate(f) {
+  const ids = new Set();
+  for (const p of f.projects) {
+    assert.match(p.slug, /^[a-z][a-z0-9-]*$/);
+    assert(!ids.has(p.slug), "Duplicate project");
+    ids.add(p.slug);
+    for (const field of ["proof", "code", "extra"]) {
+      assert(p[field], "Missing proof");
+      const u = new URL(p[field]);
+      assert(
+        u.protocol === "https:" && !u.username && !u.password && !u.search,
+      );
+    }
+    for (const w of [640, 1200])
+      assert(existsSync("public/images/" + p.slug + "-" + w + ".webp"));
+    assert.match(p.date, /^\d{4}-(0[1-9]|1[012])$/);
+    assert(p.date <= new Date().toISOString().slice(0, 7));
+  }
+  for (const j of f.experience) {
+    for (const d of [j.start, j.end].filter(Boolean))
+      assert.match(d, /^\d{4}-(0[1-9]|1[012])$/);
+    assert(j.start && (!j.end || j.end >= j.start), "Invalid dates");
+  }
+  assert(existsSync("public" + f.cv));
+  education(f.education);
+}
+test("facts, project proofs, assets and README agree", () => {
+  validate(f);
+  const actual = read("README.md");
+  assert.equal(actual, profile(f));
+  const words = actual.trim().split(/\s+/).length;
+  assert(words >= 120 && words <= 200);
+});
+test("reject duplicate projects, reversed employment and missing evidence", () => {
+  for (const change of [
+    (x) => x.projects.push(x.projects[0]),
+    (x) => (x.experience[0].end = "2000-02"),
+    (x) => (x.projects[0].proof = ""),
+  ]) {
+    const copy = structuredClone(f);
+    change(copy);
+    assert.throws(() => validate(copy));
+  }
+});
+test("education is explicit and dated only with evidence", () => {
+  const current = {
+    ...f.education,
+    status: "in_progress",
+    expectedOn: null,
+    awardedOn: null,
+    credentialUrl: null,
+  };
+  assert.match(education(current), /In progress\.$/);
+  assert.doesNotMatch(education(current), /awarded|graduated|alumni/i);
+  const previous = new Date(Date.now() - 365 * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  assert.match(
+    education({ ...current, status: "awarded", awardedOn: previous }),
+    /Awarded/,
+  );
+  assert.throws(() => education({ ...current, awardedOn: previous }));
+  assert.throws(() => education({ ...current, status: "awarded" }));
+});
+test("no unfinished public copy, private records or geotag metadata", () => {
+  for (const file of [
+    "README.md",
+    "config/facts.json",
+    ...["app", "components"].flatMap((dir) =>
+      readdirSync(dir, { recursive: true })
+        .filter((s) => s.endsWith(".tsx"))
+        .map((s) => dir + "/" + s),
+    ),
+  ])
+    assert.doesNotMatch(
+      read(file),
+      /\b(?:lorem ipsum|TBD|TODO|FIXME|placeholder|coming soon)\b|localhost|student[ _-]?id|[a-z]:\\Users\\|BEGIN [A-Z ]*PRIVATE KEY/i,
+    );
+  for (const name of readdirSync("public", {
+    recursive: true,
+    withFileTypes: true,
+  })) {
+    if (!name.isFile()) continue;
+    const path = name.parentPath + "/" + name.name;
+    assert.match(name.name, /\.(webp|png|jpg|svg|pdf)$/);
+    if (name.name.endsWith(".pdf")) assert.equal(name.name, f.cv.slice(1));
+    else
+      assert(
+        !/Exif\x00\x00|GPSLatitude|GPSLongitude|student[ _-]?id|BEGIN PRIVATE KEY/i.test(
+          readFileSync(path).toString("latin1"),
+        ),
+        name.name,
+      );
+  }
+});

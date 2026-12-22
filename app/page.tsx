@@ -1,0 +1,216 @@
+import { Button } from "@/components/ui/button";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+  MapPin,
+  Mail,
+  ArrowRight,
+} from "lucide-react";
+import { facts as f, education, dateLabel } from "@/components/data";
+import { Work } from "@/components/work";
+import { CopyEmail } from "@/components/actions";
+
+export const metadata = { alternates: { canonical: "/" } };
+const intro = f.intro.split("HeroUI Native");
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: f.name,
+  url: f.url,
+  jobTitle: f.role,
+  sameAs: [f.github, f.linkedin],
+  homeLocation: { "@type": "Place", name: f.location },
+  knowsAbout: Array.from(new Set(f.projects.flatMap((p) => p.skills))),
+};
+const academy = f.projects.find((p) => p.slug === "academy");
+export default function Home() {
+  const e = f.education,
+    job = f.experience[0];
+  return (
+    <main id="main">
+      <link
+        rel="preload"
+        href="/images/accra-phone.webp"
+        as="image"
+        fetchPriority="high"
+        media="(max-width:760px) and (prefers-color-scheme:light)"
+      />
+      <link
+        rel="preload"
+        href="/images/night-phone.webp"
+        as="image"
+        fetchPriority="high"
+        media="(max-width:760px) and (prefers-color-scheme:dark)"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replaceAll("<", "\\u003c"),
+        }}
+      />
+      <section className="hero" id="intro" aria-labelledby="name">
+        <div className="coast" aria-hidden="true" />
+        <div className="wrap heroText">
+          <div className="location">
+            <img
+              src="/images/prince-112.webp"
+              width={62}
+              height={62}
+              fetchPriority="high"
+              srcSet="/images/prince-224.webp 2x"
+              alt="Prince Owusu"
+            />
+            <MapPin />
+            {f.location}
+          </div>
+          <h1 id="name">{f.name}</h1>
+          <p className="role">{f.role}</p>
+          <p className="intro">
+            {intro[0]}
+            {intro.length > 1 && (
+              <>
+                <a tabIndex={0} href="/work/heroui-native">
+                  HeroUI Native
+                </a>
+                {intro[1]}
+              </>
+            )}
+          </p>
+          <div className="actions">
+            <Button asChild size="lg">
+              <a tabIndex={0} href="#work">
+                View work <ArrowDown data-icon="inline-end" />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a tabIndex={0} href={f.cv} download>
+                <Download data-icon="inline-start" /> Download CV
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+      <section className="wrap section projects" id="work">
+        <div className="heading">
+          <h2>Selected work</h2>
+          <a tabIndex={0} className="link" href={f.github}>
+            GitHub <ArrowUpRight />
+          </a>
+        </div>
+        {f.projects.map((p) => (
+          <Work key={p.slug} p={p} />
+        ))}
+      </section>
+      <section id="experience" className="soft">
+        <div className="wrap section split">
+          <h2>Experience</h2>
+          <div className="reading">
+            <div className="sub">
+              {dateLabel(job.start)} –{" "}
+              {job.end ? dateLabel(job.end) : "Present"}
+            </div>
+            <h3>
+              <a tabIndex={0} href={job.proof}>
+                {job.company} <ArrowUpRight />
+              </a>
+            </h3>
+            <h4>{job.title}</h4>
+            <p>{job.overview}</p>
+            <h3 id="skills">Skills in practice</h3>
+            {f.projects.map((p) => (
+              <a
+                tabIndex={0}
+                className="milestone"
+                key={p.slug}
+                href={"/work/" + p.slug + "#decision"}
+              >
+                <time dateTime={p.date}>{dateLabel(p.date)}</time>
+                <span>
+                  <strong>{p.skillFocus}</strong>
+                  <small>{p.skills.join(", ")}</small>
+                </span>
+                <ArrowRight />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="wrap section split" id="about">
+        <div>
+          <h2>About me</h2>
+          <img
+            className="portrait"
+            src="/images/prince-460.webp"
+            width={200}
+            height={200}
+            loading="lazy"
+            alt="Prince Owusu"
+          />
+        </div>
+        <div className="reading">
+          <p className="lead">
+            I’m a software engineer based in Accra. I like working on the small
+            details people notice when something goes wrong, like a second
+            download that gives a learner a different certificate number.
+          </p>
+          <p id="news">
+            My learning platform,{" "}
+            <a tabIndex={0} href="/work/academy">
+              Academy of Ours
+            </a>
+            , won the{" "}
+            <a tabIndex={0} href={academy?.extra}>
+              2021 MTN Ayoba Hackathon
+            </a>
+            .
+          </p>
+          <h3 id="credentials">Education</h3>
+          <p>
+            {education(e)}{" "}
+            {e.credentialUrl && (
+              <a tabIndex={0} href={e.credentialUrl}>
+                Credential
+              </a>
+            )}
+          </p>
+          {f.qualifications.map((q) => (
+            <p key={q}>{q}</p>
+          ))}
+          <h3 id="ai-video">Outside engineering</h3>
+          <p>
+            I also use AI tools to make{" "}
+            <a tabIndex={0} href="https://www.tiktok.com/@pastinpower">
+              short videos
+            </a>{" "}
+            about stories from Ghana.
+          </p>
+        </div>
+      </section>
+      <footer id="contact" className="soft">
+        <div className="wrap section split">
+          <h2>Get in touch</h2>
+          <div className="reading">
+            <p id="faqs" className="lead">
+              I’m open to {f.interests}. Tell me what you’re building and where
+              you need help.
+            </p>
+            <a tabIndex={0} className="email" href={"mailto:" + f.email}>
+              <Mail />
+              {f.email}
+            </a>
+            <div className="links">
+              <CopyEmail email={f.email} />
+              <a tabIndex={0} className="link" href={f.linkedin}>
+                LinkedIn <ArrowUpRight />
+              </a>
+              <a tabIndex={0} className="link" href={f.github}>
+                GitHub <ArrowUpRight />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
