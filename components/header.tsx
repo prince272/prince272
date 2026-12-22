@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose } from "./ui/sheet";
 import { name, cv } from "@/config/facts.json";
+import { MotionButton } from "./motion";
 
 const sections = [
   ["intro", "Home"],
@@ -95,7 +96,7 @@ export function Header() {
           aria-label={name + " home"}
         >
           <img src="/favicon.svg" width={36} height={36} alt="" />
-          {name}
+          <span>{name}</span>
         </a>
         <nav className="nav" aria-label="Main">
           {sections.slice(0, 4).map(([id, label]) => (
@@ -105,6 +106,7 @@ export function Header() {
           ))}
         </nav>
         <div className="tools">
+          <MotionButton />
           <Appearance />
           <a
             tabIndex={0}

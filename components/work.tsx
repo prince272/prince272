@@ -1,25 +1,25 @@
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { type Project, dateLabel } from "./data";
+import "./covers.css";
+
 export function Cover({ p, eager = false }: { p: Project; eager?: boolean }) {
   const base = "/images/" + p.slug + "-";
   return (
-    <img
-      className="cover"
-      alt={p.alt}
-      width="1200"
-      height="720"
-      src={base + "640.webp"}
-      srcSet={
-        base +
-        "640.webp 640w, " +
-        base +
-        "768.webp 768w, " +
-        base +
-        "1200.webp 1200w"
-      }
-      sizes="(max-width: 760px) 88vw, (max-width: 1260px) 43vw, 550px"
-      loading={eager ? "eager" : "lazy"}
-    />
+    <span className="cover" data-project={p.slug}>
+      <img
+        className="cover-poster"
+        alt={p.alt}
+        width="1200"
+        height="720"
+        src={base + "640.webp"}
+        srcSet={`${base}640.webp 640w, ${base}768.webp 768w, ${base}1200.webp 1200w`}
+        sizes="(max-width: 760px) 88vw, (max-width: 1260px) 43vw, 550px"
+        loading={eager ? "eager" : "lazy"}
+      />
+      <span className="cover-layer" aria-hidden="true">
+        <span className="cover-capture" />
+      </span>
+    </span>
   );
 }
 export function Work({ p }: { p: Project }) {

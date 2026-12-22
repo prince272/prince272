@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./rhea.css";
+@import "./motion.css";
 @source "../components";
 @source "./";
 
@@ -323,8 +324,7 @@ svg {
 .dock > *,
 .options button,
 .link svg,
-.milestone svg,
-.art img {
+.milestone svg {
   transition:
     transform var(--quick) var(--ease),
     background var(--quick),
@@ -544,15 +544,10 @@ svg {
   display: block;
 }
 .cover {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 5/3;
-}
-.art img {
-  transition-duration: var(--nav);
-}
-.art:hover img {
-  transform: scale(1.038);
 }
 .sub,
 .stack,
@@ -1060,7 +1055,6 @@ pre {
   .icon:active,
   .dock > *:active,
   .options button:active,
-  .art:hover img,
   .link svg,
   .pill svg,
   .milestone svg {

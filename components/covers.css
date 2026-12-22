@@ -1,0 +1,210 @@
+.cover {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.cover-poster {
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the poster as the only visible layer until motion is explicitly enabled. */
+.cover-layer {
+  display: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-motion="running"], [data-motion="paused"])
+    .cover[data-motion-visible] {
+    --play: paused;
+
+    & .cover-layer {
+      display: block;
+      position: absolute;
+    }
+
+    & .cover-capture {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background-size: 100% 100%;
+      border-radius: inherit;
+      transition:
+        transform 420ms var(--ease),
+        opacity var(--nav) var(--ease);
+    }
+
+    /* The demo frame sits over its own position in the original 1200 × 720 poster. */
+    &[data-project="heroui-native"] .cover-layer {
+      left: 5.33%;
+      top: 7.92%;
+      width: 26.17%;
+      height: 84.16%;
+      border-radius: 9% / 4.6%;
+      animation: phone-lift 6s ease-in-out infinite var(--play);
+    }
+
+    &[data-project="heroui-native"] .cover-capture {
+      background-image: url("/images/cover-phone.webp");
+      box-shadow: 0 2cqw 4cqw #28180626;
+    }
+
+    &[data-project="heroui-native"] .cover-capture::after {
+      content: "";
+      position: absolute;
+      width: 21%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      top: 53%;
+      left: 19%;
+      border: 0.28cqw solid #38383885;
+      background: #38383824;
+      animation: tap-cue 6s ease-out infinite var(--play);
+    }
+
+    &[data-project="nextsolution"] .cover-layer {
+      left: 9.95%;
+      top: 42.55%;
+      width: 80.3%;
+      height: 8.3%;
+      border-radius: 0.65cqw;
+      animation: command-lift 7s var(--ease) infinite var(--play);
+    }
+
+    &[data-project="nextsolution"] .cover-capture {
+      background-image: url("/images/cover-command.webp");
+      box-shadow: 0 1cqw 2.5cqw #0004;
+    }
+
+    &[data-project="nextsolution"] .cover-capture::after {
+      content: "";
+      position: absolute;
+      left: 3.2%;
+      bottom: 22%;
+      width: 46.5%;
+      height: max(1px, 0.25cqw);
+      background: #b5d9bf;
+      transform-origin: left;
+      animation: command-line 7s ease-in-out infinite var(--play);
+    }
+
+    &[data-project="academy"] .cover-poster {
+      transform-origin: 25% 50%;
+      animation: lesson-zoom 9s ease-in-out infinite var(--play);
+    }
+
+    &[data-project="academy"] .cover-layer {
+      width: 59%;
+      aspect-ratio: 680 / 504;
+      right: 3.5%;
+      bottom: 6%;
+      border-radius: 1.7cqw;
+    }
+
+    &[data-project="academy"] .cover-capture {
+      background-image: url("/images/cover-checkpoint.webp");
+      box-shadow: 0 1cqw 6cqw #33260845;
+      opacity: 0;
+      transform: translate(17%, 6%) scale(0.94);
+    }
+  }
+
+  html[data-motion="running"] .cover[data-motion-visible] {
+    --play: running;
+  }
+
+  html[data-motion="running"]
+    :is(
+      .work:focus-within,
+      .caseTitle:focus-within,
+      .work:active,
+      .caseTitle:active
+    )
+    .cover[data-motion-visible]
+    .cover-capture {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  @media (hover: hover) {
+    html[data-motion="running"]
+      .cover[data-motion-visible]:hover
+      .cover-capture {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+}
+
+@keyframes phone-lift {
+  0%,
+  100% {
+    transform: scale(1.02);
+  }
+  48% {
+    transform: translate(-2.5%, -3%) scale(1.09);
+  }
+}
+@keyframes tap-cue {
+  0%,
+  18%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.24);
+  }
+  20%,
+  62% {
+    opacity: 1;
+    transform: scale(0.45);
+  }
+  36%,
+  78% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+@keyframes command-lift {
+  0%,
+  75%,
+  100% {
+    transform: scale(1);
+  }
+  18%,
+  60% {
+    transform: scale(1.055);
+  }
+}
+@keyframes command-line {
+  0%,
+  17%,
+  75%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  21% {
+    opacity: 1;
+  }
+  48%,
+  57% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  67% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+@keyframes lesson-zoom {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}

@@ -45,7 +45,9 @@ export function Ripple() {
       "px";
     if (!dot.animate) return;
     dot.getAnimations().forEach((a) => a.cancel());
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce =
+      document.documentElement.dataset.motion !== "running" ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
     dot.animate(
       [
         { opacity: 1, transform: "scale(1)" },

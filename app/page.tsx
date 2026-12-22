@@ -50,7 +50,9 @@ export default function Home() {
         }}
       />
       <section className="hero" id="intro" aria-labelledby="name">
-        <div className="coast" aria-hidden="true" />
+        <div className="coast" aria-hidden="true">
+          <canvas />
+        </div>
         <div className="wrap heroText">
           <div className="location">
             <img
