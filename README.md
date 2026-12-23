@@ -1,6 +1,6 @@
 # 👋 I’m Prince Owusu
 
-I’m a software engineer in Accra, Ghana. I build .NET APIs and background workers for operations teams at Hubtel. I also work with TypeScript and React Native.
+I’m a software engineer in Accra, Ghana. I build C# APIs and .NET background workers for Hubtel’s operations teams. They use these tools to look up payments, prepare reports and handle refund requests. I also work with TypeScript and React Native.
 
 ## 🔎 Three changes you can inspect
 
@@ -10,4 +10,4 @@ I’m a software engineer in Accra, Ghana. I build .NET APIs and background work
 
 Outside engineering, I use AI tools to make short videos about Ghana. I’m open to full-time, part-time, contract and freelance work.
 
-[Email me](mailto:princeowusu.272@gmail.com) · [Portfolio](https://powusu.vercel.app) · [Download my CV](https://powusu.vercel.app/Prince-Owusu-Software-Engineer-CV.pdf)
+[Email me](mailto:princeowusu.272@gmail.com) · [Portfolio](https://powusu.vercel.app) · [Certificates](https://powusu.vercel.app/certificates) · [Download my CV](https://powusu.vercel.app/Prince-Owusu-Software-Engineer-CV.pdf)

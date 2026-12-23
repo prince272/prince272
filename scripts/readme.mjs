@@ -8,7 +8,7 @@ export function profile(f) {
   ].map((slug) => f.projects.find((p) => p.slug === slug));
   return `# 👋 I’m ${f.name}
 
-I’m a ${f.role.toLowerCase()} in ${f.location}. I build .NET APIs and background workers for operations teams at ${f.experience[0].company}. I also work with TypeScript and React Native.
+I’m a ${f.role.toLowerCase()} in ${f.location}. ${f.experience[0].overview} I also work with TypeScript and React Native.
 
 ## 🔎 Three changes you can inspect
 
@@ -18,7 +18,7 @@ I’m a ${f.role.toLowerCase()} in ${f.location}. I build .NET APIs and backgrou
 
 Outside engineering, I use AI tools to make short videos about Ghana. I’m open to ${f.interests}.
 
-[Email me](mailto:${f.email}) · [Portfolio](${f.url}) · [Download my CV](${f.url}${f.cv})
+[Email me](mailto:${f.email}) · [Portfolio](${f.url}) · [Certificates](${f.url}/certificates) · [Download my CV](${f.url}${f.cv})
 `;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url))

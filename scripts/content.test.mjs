@@ -27,6 +27,18 @@ function validate(f) {
     for (const d of [j.start, j.end].filter(Boolean))
       assert.match(d, /^\d{4}-(0[1-9]|1[012])$/);
     assert(j.start && (!j.end || j.end >= j.start), "Invalid dates");
+    for (const href of [j.proof, j.context.url]) {
+      const u = new URL(href);
+      assert(u.protocol === "https:" && !u.username && !u.password);
+    }
+    assert(j.overview.trim() && j.context.label.trim());
+    assert(j.contributions.length, "Missing work examples");
+    const titles = new Set();
+    for (const { title, detail } of j.contributions) {
+      assert(title.trim() && detail.trim(), "Incomplete work example");
+      assert(!titles.has(title), "Duplicate work example");
+      titles.add(title);
+    }
   }
   assert(existsSync("public" + f.cv));
   education(f.education);
@@ -38,10 +50,37 @@ test("facts, project proofs, assets and README agree", () => {
   const words = actual.trim().split(/\s+/).length;
   assert(words >= 120 && words <= 200);
 });
+test("certificates have unique entries and reviewed public previews", () => {
+  const files = new Set();
+  const labels = new Set();
+  for (const item of f.certificates) {
+    assert.match(item.slug, /^[a-z][a-z0-9-]*$/);
+    assert(item.title.trim() && item.issuer.trim() && item.category.trim());
+    assert(
+      Number.isInteger(item.year) && item.year <= new Date().getUTCFullYear(),
+    );
+    const key = [item.title, item.issuer, item.year].join("/");
+    assert(!labels.has(key), "Duplicate certificate");
+    labels.add(key);
+    if (item.source) {
+      const url = new URL(item.source.url);
+      assert(url.protocol === "https:" && !url.username && !url.password);
+      assert(item.source.label.trim());
+    }
+    for (const suffix of [".webp", "-thumb.webp"]) {
+      const name = item.slug + suffix;
+      assert(!files.has(name), "Duplicate certificate file");
+      files.add(name);
+    }
+  }
+  assert.deepEqual(files, new Set(readdirSync("public/images/certificates")));
+});
 test("reject duplicate projects, reversed employment and missing evidence", () => {
   for (const change of [
     (x) => x.projects.push(x.projects[0]),
     (x) => (x.experience[0].end = "2000-02"),
+    (x) => (x.experience[0].contributions[0].detail = ""),
+    (x) => (x.experience[0].context.url = "file:///private"),
     (x) => (x.projects[0].proof = ""),
   ]) {
     const copy = structuredClone(f);
