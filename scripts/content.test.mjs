@@ -27,11 +27,22 @@ function validate(f) {
     for (const d of [j.start, j.end].filter(Boolean))
       assert.match(d, /^\d{4}-(0[1-9]|1[012])$/);
     assert(j.start && (!j.end || j.end >= j.start), "Invalid dates");
-    for (const href of [j.proof, j.context.url]) {
+    for (const href of [j.proof, ...j.reports.map((report) => report.url)]) {
       const u = new URL(href);
       assert(u.protocol === "https:" && !u.username && !u.password);
     }
-    assert(j.overview.trim() && j.context.label.trim());
+    assert(j.reports.length, "Missing company sources");
+    for (const report of j.reports) {
+      assert.match(report.published, /^\d{4}-(0[1-9]|1[012])$/);
+      assert(report.published <= new Date().toISOString().slice(0, 7));
+      assert(
+        report.figures.length &&
+          report.figures.every(
+            ({ value, label }) => value.trim() && label.trim(),
+          ),
+      );
+    }
+    assert(j.overview.trim());
     assert(j.contributions.length, "Missing work examples");
     const titles = new Set();
     for (const { title, detail } of j.contributions) {
@@ -80,7 +91,9 @@ test("reject duplicate projects, reversed employment and missing evidence", () =
     (x) => x.projects.push(x.projects[0]),
     (x) => (x.experience[0].end = "2000-02"),
     (x) => (x.experience[0].contributions[0].detail = ""),
-    (x) => (x.experience[0].context.url = "file:///private"),
+    (x) => (x.experience[0].reports[0].url = "file:///private"),
+    (x) => (x.experience[0].reports[0].published = ""),
+    (x) => (x.experience[0].reports[0].figures[0].label = ""),
     (x) => (x.projects[0].proof = ""),
   ]) {
     const copy = structuredClone(f);

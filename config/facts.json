@@ -16,33 +16,42 @@
       "start": "2023-10",
       "end": null,
       "proof": "https://explore.hubtel.com/",
-      "context": {
-        "label": "Hubtel’s payment tools for businesses",
-        "url": "https://explore.hubtel.com/sell-from-your-phone/"
-      },
-      "bullets": [
-        "Build C# APIs and .NET background workers for payment reporting and refund requests.",
-        "Added background exports that preserve the date, status and payment type filters from a payment search.",
-        "Fixed a date filter that included next-day payments and added a regression test covering both sides of midnight.",
-        "Added tests for missing refunds, failed requests and service timeouts."
+      "reports": [
+        {
+          "published": "2025-04",
+          "url": "https://news.hubtel.com/hubtel-celebrates-20-years-of-connecting-businesses-to-communities/",
+          "figures": [
+            { "value": "12M", "label": "customers" },
+            { "value": "8,000+", "label": "businesses" }
+          ]
+        },
+        {
+          "published": "2026-05",
+          "url": "https://news.hubtel.com/hubtel-hosts-leaders-of-dubai-chambers-ahead-of-new-horizon-investment-forum/",
+          "figures": [
+            { "value": "5.5M+", "label": "transactions a day" }
+          ]
+        }
       ],
-      "overview": "I build C# APIs and .NET background workers for Hubtel’s operations teams. They use these tools to look up payments, prepare reports and handle refund requests.",
+      "bullets": [
+        "Helped build merchant tools at Hubtel, which reported processing over 5.5 million transactions a day in May 2026.",
+        "Contributed 47 .NET API operations and 145 automated tests for order support and merchant settlements.",
+        "Enabled staff to trace disputed orders through order history, stock and delivery records.",
+        "Combined two Excel worksheets in one import that updates matching records on repeat uploads."
+      ],
+      "overview": "I helped build Hubtel’s merchant support and settlement tools, contributing 47 .NET API operations and 145 automated tests.",
       "contributions": [
         {
-          "title": "Payment history exports",
-          "detail": "I added an API that queues payment history downloads. The report runs in the background and uses the same date, status and payment type filters as the on-screen list."
+          "title": "Investigating order disputes",
+          "detail": "I gave support staff a way to trace disputed orders by checking the order history, stock levels and delivery records."
         },
         {
-          "title": "Payments around midnight",
-          "detail": "I fixed a date filter that could include payments from the next day. My regression test keeps a payment at 11:59 p.m. in the results and leaves out one at 8 a.m. the next morning."
+          "title": "Setting up merchant settlements",
+          "detail": "I built tools for staff to find a business or branch and set up or update the account where it receives payments."
         },
         {
-          "title": "Refund requests",
-          "detail": "I worked on APIs for customer and merchant refunds. I wrote tests for missing refund records and checked the status and message the API returns when a request fails or times out."
-        },
-        {
-          "title": "Scheduled jobs",
-          "detail": "I made a .NET worker’s wait cancellable so it can shut down between runs. I also wrote a test that simulates a dependency failing."
+          "title": "Two worksheets, one upload",
+          "detail": "I built an Excel import that reads both sheets together. Uploading the same reference again updates the existing record, even if the capitalization changes."
         }
       ]
     }

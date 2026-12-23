@@ -111,12 +111,26 @@ export default function Home() {
               </a>
             </h3>
             <p className="job-title">{job.title}</p>
-            <a className="link" href={job.context.url}>
-              {job.context.label} <ArrowUpRight />
-            </a>
           </div>
           <div className="reading contributions">
             <p>{job.overview}</p>
+            <section className="platform" aria-labelledby="platform-title">
+              <h3 id="platform-title">{job.company}’s reported figures</h3>
+              <div className="reports">
+                {job.reports.map((report) => (
+                  <a href={report.url} key={report.url}>
+                    {report.figures.map(({ value, label }) => (
+                      <span key={label}>
+                        <strong>{value}</strong> {label}
+                      </span>
+                    ))}
+                    <time dateTime={report.published}>
+                      {dateLabel(report.published)} <ArrowUpRight />
+                    </time>
+                  </a>
+                ))}
+              </div>
+            </section>
             <dl>
               {job.contributions.map(({ title, detail }) => (
                 <div key={title}>
