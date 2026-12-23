@@ -503,11 +503,6 @@ svg {
   line-height: 1.52;
   color: var(--ink);
 }
-.intro a {
-  white-space: nowrap;
-  font-weight: 650;
-  color: inherit;
-}
 .heading {
   margin-bottom: var(--gap);
   flex-wrap: wrap;
@@ -974,9 +969,6 @@ pre {
 @media (max-width: 370px) {
   .tools .pill svg {
     display: none;
-  }
-  .intro a {
-    white-space: normal;
   }
   .hero .pill {
     font-size: 0.885rem;

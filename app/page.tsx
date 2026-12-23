@@ -12,7 +12,6 @@ import { Work } from "@/components/work";
 import { CopyEmail } from "@/components/actions";
 
 export const metadata = { alternates: { canonical: "/" } };
-const intro = f.intro.split("HeroUI Native");
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -71,17 +70,7 @@ export default function Home() {
           </div>
           <h1 id="name">{f.name}</h1>
           <p className="role">{f.role}</p>
-          <p className="intro">
-            {intro[0]}
-            {intro.length > 1 && (
-              <>
-                <a tabIndex={0} href="/work/heroui-native">
-                  HeroUI Native
-                </a>
-                {intro[1]}
-              </>
-            )}
-          </p>
+          <p className="intro">{f.intro}</p>
           <div className="actions">
             <Button asChild size="lg">
               <a tabIndex={0} href="#work">
