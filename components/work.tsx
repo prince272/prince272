@@ -1,6 +1,16 @@
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { type Project, dateLabel } from "./data";
+import { CategoryIcon } from "./category-icon";
 import "./covers.css";
+
+export function ProjectMeta({ p }: { p: Project }) {
+  return (
+    <div className="sub with-icon">
+      <CategoryIcon category={p.category} />
+      {p.category} · <time dateTime={p.date}>{dateLabel(p.date)}</time>
+    </div>
+  );
+}
 
 export function Cover({ p, eager = false }: { p: Project; eager?: boolean }) {
   const base = "/images/" + p.slug + "-";
@@ -37,10 +47,7 @@ export function Work({ p }: { p: Project }) {
         <Cover p={p} />
       </a>
       <div>
-        <div className="sub">
-          {p.category} <span>·</span>{" "}
-          <time dateTime={p.date}>{dateLabel(p.date)}</time>
-        </div>
+        <ProjectMeta p={p} />
         <h3>
           <a tabIndex={0} href={url}>
             {p.name}

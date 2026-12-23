@@ -226,6 +226,7 @@ svg {
   line-height: 1.08;
   font-weight: 730;
   min-height: 44px;
+  min-width: 44px;
 }
 .brand img {
   border-radius: 28%;
@@ -249,8 +250,19 @@ svg {
   line-height: 1.16;
 }
 .nav a {
-  padding: 0.65rem 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
   min-width: 44px;
+}
+.nav svg,
+.tools .pill svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.row[aria-current] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
 }
 .nav a[aria-current],
 .dock a[aria-current],
@@ -374,7 +386,7 @@ svg {
 .muted {
   color: var(--text);
 }
-:is(.link, .pill):is(:hover, :focus-visible) svg,
+:is(.link, .pill):is(:hover, :focus-visible) .lucide-arrow-up-right,
 .milestone:hover svg {
   transform: translate(2px, -1px);
 }
@@ -575,6 +587,21 @@ figcaption,
 }
 .sub span {
   margin-inline: 0.35rem;
+}
+.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+}
+.with-icon > svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.8;
+}
+h2.with-icon > svg,
+h3.with-icon > svg {
+  width: 0.85em;
+  height: 0.85em;
 }
 .stack {
   font-weight: 580;
@@ -930,9 +957,6 @@ pre {
   :root {
     --pad: 5%;
   }
-  .nav a {
-    padding: 0.65rem 0.55rem;
-  }
   .intro {
     max-width: 49%;
   }
@@ -943,9 +967,22 @@ pre {
     gap: 2rem;
   }
 }
+@media (min-width: 901px) and (max-width: 1279px) {
+  .nav a {
+    padding-inline: 0.45rem;
+    gap: 0.3rem;
+  }
+}
 @media (min-width: 901px) and (max-width: 1160px) {
   .brand span {
     display: none;
+  }
+  .brand {
+    justify-content: center;
+  }
+  .top {
+    width: 94%;
+    padding-left: 0.54rem;
   }
 }
 @media (max-width: 900px) {
