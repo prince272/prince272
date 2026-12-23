@@ -621,9 +621,6 @@ figcaption,
   font-weight: 550;
   line-height: 1.35;
 }
-.employer .link {
-  justify-content: flex-start;
-}
 .certificate-link {
   display: inline-flex;
   align-items: center;
@@ -663,6 +660,79 @@ html[data-motion="running"]
 }
 .contributions dl {
   margin: 0;
+}
+.contributions .platform {
+  margin-block: 1.6rem;
+  padding-block: 1.2rem 0.5rem;
+  border-block: 1px solid var(--border);
+}
+.platform #platform-title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.reports {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  column-gap: 1rem;
+}
+.reports a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: 0 0.65rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.reports a:first-child {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.reports strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 640;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.reports time {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+.reports time svg {
+  width: 1rem;
+  height: 1rem;
+}
+.reports a:is(:hover, :focus-visible) time {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--ink);
+}
+@media (max-width: 480px) {
+  .reports {
+    grid-template-columns: 1.8fr 1.15fr;
+    column-gap: 0.35rem;
+  }
+  .reports a {
+    column-gap: 0.3rem;
+    font-size: 0.85rem;
+  }
+  .reports time {
+    font-size: 0.8rem;
+  }
+  .reports strong {
+    font-size: clamp(1.45rem, 7.5vw, 1.9rem);
+  }
 }
 .contributions dt {
   font-weight: 620;
