@@ -454,6 +454,7 @@ svg {
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: clip;
   background-image:
     linear-gradient(
       90deg,
@@ -467,6 +468,23 @@ svg {
   --art: var(--webp);
   --webp: url(/images/accra-1500.webp);
   --avif: url(/images/accra-1500.avif);
+}
+/* Keep the sitter in front of the surf and below the lighthouse beam. */
+.coast-coder {
+  position: absolute;
+  bottom: 0;
+  left: 53%;
+  width: min(31%, 23rem);
+  aspect-ratio: 1;
+  transform: translateY(4%);
+  pointer-events: none;
+}
+.coast-coder img {
+  width: 100%;
+  height: auto;
+}
+.dark .coast-coder {
+  filter: brightness(0.78) saturate(0.86) contrast(1.08);
 }
 /* The pre-paint theme class chooses a single image, including when a
    saved preference differs from the operating system. */
@@ -1107,6 +1125,10 @@ pre {
   .dark .coast {
     --webp: url(/images/night-phone.webp);
     --avif: url(/images/night-phone.avif);
+  }
+  .coast-coder {
+    width: min(65%, 20rem);
+    left: max(-3%, 25% - 10rem);
   }
   .location {
     margin-bottom: 1rem;

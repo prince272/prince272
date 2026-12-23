@@ -1,10 +1,12 @@
 # Performance checks and artwork
 
-Run `npm run check` before each release. The checks budget 170 KiB of gzip-compressed first-load JS for modern browsers on the homepage, 36 KiB for the preloaded font and 64 KiB for a phone's primary AVIF art, cloud layer, mask and largest small portrait. These are guardrails for the initial load. Measure actual transfer separately on the deployed site.
+Run `npm run check` before each release. The checks budget 170 KiB of gzip-compressed first-load JS for modern browsers on the homepage, 36 KiB for the preloaded font and 64 KiB for a phone's primary AVIF art, foreground illustration, cloud layer, mask and largest small portrait. These are guardrails for the initial load. Measure actual transfer separately on the deployed site.
 
 For a reproducible mobile comparison, load the same public URL in fresh, signed-out browser contexts at 390 × 844 CSS px and DPR 2. Use 4× CPU slowdown, 150 ms latency and 1,600/750 kbps down/up. Compare the median of at least three cold loads and record the range. Check FCP, LCP, layout shifts and the network waterfall. Verify warm-cache reuse on a second navigation and test the motion toggle, keyboard, menu and contact action.
 
 ## Preserve the artwork
+
+The laptop illustration is a transparent foreground layer above the animated water. Keep the 400 and 640 px square exports aligned and preserve alpha in both AVIF and WebP. Phones use the 400 px export. Check the laptop against the phone dock and keep the lighthouse, birds, portrait and text clear in both themes.
 
 In `public/images/`, keep each coast and cloud AVIF at the exact dimensions and crop of its WebP fallback. The phone artwork is 780 × 543, the desktop sizes are 1500 × 600 and 1983 × 793, and the moving cloud texture is 1100 × 500. Update the preloads in `app/page.tsx` if the mobile paths change. Preserve the fixed sky mask and the geometry in `components/coast.ts`. Keep the hero portrait at 64, 128 and 192 px for 1×, 2× and 3× screens. Browser image cache entries can stay fresh for one hour and revalidate in the background for another day. Use new filenames for urgent artwork changes. The CV always revalidates.
 
