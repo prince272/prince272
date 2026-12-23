@@ -680,9 +680,9 @@ html[data-motion="running"]
 }
 .reports a {
   flex: 1 1 6.6em;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
   align-items: start;
   gap: 0 0.65rem;
   color: var(--text);
@@ -691,10 +691,15 @@ html[data-motion="running"]
 }
 .reports a:first-child {
   flex: 1.8 1 11em;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.reports span {
+  flex: 1 1 0;
+  min-width: min-content;
+  overflow-wrap: normal;
 }
 .reports strong {
   display: block;
+  white-space: nowrap;
   margin-bottom: 0.25rem;
   color: var(--ink);
   font-size: clamp(1.85rem, 3vw, 2.55rem);
@@ -704,10 +709,9 @@ html[data-motion="running"]
 }
 .reports time {
   display: flex;
+  flex-basis: 100%;
   align-items: center;
   gap: 0.3rem;
-  grid-column: 1 / -1;
-  grid-row: 2;
   min-height: 44px;
   font-size: 0.9rem;
 }
