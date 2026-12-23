@@ -86,6 +86,11 @@ export default async function Case(props: Props) {
             <a tabIndex={0} className="link" href={p.extra}>
               {p.extraLabel} <ArrowUpRight />
             </a>
+            {p.implementation && (
+              <a className="link" href={p.implementation.url}>
+                {p.implementation.label} <ArrowUpRight />
+              </a>
+            )}
           </div>
           {p.slug === "academy" && (
             <figure>

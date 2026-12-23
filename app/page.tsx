@@ -9,6 +9,7 @@ import {
   FileText,
   CalendarDays,
   ChartNoAxesColumn,
+  ChevronDown,
   Clapperboard,
   CodeXml,
   GitBranch,
@@ -17,6 +18,7 @@ import {
   Trophy,
 } from "lucide-react";
 import {
+  cvCertificates,
   facts as f,
   education,
   dateLabel,
@@ -41,6 +43,10 @@ const academy = f.projects.find((p) => p.slug === "academy");
 export default function Home() {
   const e = f.education,
     job = f.experience[0];
+  const milestones = [
+    ...f.projects,
+    ...job.examples.map((example) => ({ ...example, name: job.company })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <main id="main">
       {(["light", "dark"] as const).map((scheme) => (
@@ -156,21 +162,35 @@ export default function Home() {
               <CodeXml aria-hidden="true" /> Technical skills
             </h3>
             <p className="stack">{technicalSkills.join(", ")}</p>
-            {f.projects.map((p) => (
-              <a
-                tabIndex={0}
-                className="milestone"
-                key={p.slug}
-                href={"/work/" + p.slug + "#decision"}
-              >
-                <time dateTime={p.date}>{dateLabel(p.date)}</time>
-                <span>
-                  <strong>{p.skillFocus}</strong>
-                  <small>{p.name}</small>
-                </span>
-                <ArrowRight />
-              </a>
-            ))}
+            {milestones.map((item) => {
+              const label = (
+                <>
+                  <time dateTime={item.date}>{dateLabel(item.date)}</time>
+                  <span>
+                    <strong>{item.skillFocus}</strong>
+                    <small>{item.name}</small>
+                  </span>
+                </>
+              );
+              return "slug" in item ? (
+                <a
+                  className="milestone"
+                  key={item.slug}
+                  href={"/work/" + item.slug + "#decision"}
+                >
+                  {label}
+                  <ArrowRight />
+                </a>
+              ) : (
+                <details key={item.skillFocus}>
+                  <summary className="milestone">
+                    {label}
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <p>{item.detail}</p>
+                </details>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -216,6 +236,11 @@ export default function Home() {
           </p>
           {f.qualifications.map((q) => (
             <p key={q}>{q}</p>
+          ))}
+          {cvCertificates.map((item) => (
+            <p key={item.href}>
+              <a href={item.href}>{item.label}</a>
+            </p>
           ))}
           {f.award && (
             <>

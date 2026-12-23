@@ -59,6 +59,14 @@ for (const [path, html] of Object.entries(pages)) {
   }
 }
 assert(pages["/"].includes(education(f.education)));
+for (const c of f.certificates.filter((item) => item.showOnCV)) {
+  for (const path of ["/", "/cv"]) {
+    assert(pages[path].includes(`href="/certificates#${c.slug}"`), path);
+  }
+}
+for (const p of f.projects.filter((item) => item.implementation)) {
+  assert(pages["/work/" + p.slug].includes(`href="${p.implementation.url}"`));
+}
 // Check the rendered copy, excluding serialized data and metadata.
 const cvText = pages["/cv"]
   .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")

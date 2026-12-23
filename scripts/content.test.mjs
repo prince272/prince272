@@ -18,6 +18,11 @@ function validate(f) {
         u.protocol === "https:" && !u.username && !u.password && !u.search,
       );
     }
+    if (p.implementation) {
+      assert(p.implementation.label.trim());
+      const u = new URL(p.implementation.url);
+      assert(u.protocol === "https:" && !u.username && !u.password);
+    }
     for (const w of [640, 1200])
       assert(existsSync("public/images/" + p.slug + "-" + w + ".webp"));
     assert.match(p.date, /^\d{4}-(0[1-9]|1[012])$/);
@@ -43,6 +48,14 @@ function validate(f) {
       );
     }
     assert(j.overview.trim());
+    for (const item of j.examples) {
+      assert.match(item.date, /^\d{4}-(0[1-9]|1[0-2])$/);
+      assert(
+        item.date >= j.start &&
+          item.date <= (j.end ?? new Date().toISOString().slice(0, 7)),
+      );
+      assert(item.skillFocus.trim() && item.detail.trim());
+    }
     assert(j.contributions.length, "Missing work examples");
     const titles = new Set();
     for (const { title, detail } of j.contributions) {
@@ -90,6 +103,7 @@ test("reject duplicate projects, reversed employment and missing evidence", () =
   for (const change of [
     (x) => x.projects.push(x.projects[0]),
     (x) => (x.experience[0].end = "2000-02"),
+    (x) => (x.experience[0].examples[0].date = "2000-02"),
     (x) => (x.experience[0].contributions[0].detail = ""),
     (x) => (x.experience[0].reports[0].url = "file:///private"),
     (x) => (x.experience[0].reports[0].published = ""),
