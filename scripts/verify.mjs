@@ -17,6 +17,19 @@ const pages = Object.fromEntries(
     ),
   ]),
 );
+const certificates = new Set();
+for (const { slug } of f.certificates) {
+  const base = "/images/certificates/" + slug;
+  certificates.add(base + ".webp");
+  for (const suffix of [".webp", "-thumb.webp"]) {
+    const path = base + suffix;
+    const attr = suffix === ".webp" ? "href" : "src";
+    assert(pages["/certificates"].includes(`${attr}="${path}"`), path);
+    const bytes = readFileSync("public" + path);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF", path);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", path);
+  }
+}
 for (const [path, html] of Object.entries(pages)) {
   assert(
     html.includes('rel="canonical" href="' + f.url + path + '"') ||
@@ -26,6 +39,7 @@ for (const [path, html] of Object.entries(pages)) {
   for (const [, href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)) {
     const u = new URL(href, f.url + path);
     if (u.origin !== f.url || u.pathname === f.cv) continue;
+    if (certificates.has(u.pathname)) continue;
     assert(pages[u.pathname], "Unknown route " + href);
     if (u.hash)
       assert(
