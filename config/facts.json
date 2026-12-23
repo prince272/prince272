@@ -63,7 +63,7 @@
       "title": "One template, four project layouts",
       "summary": "I built a .NET template that starts with an ASP.NET API. Developers can add a Next.js site, an Expo app or both.",
       "problem": "An API project doesn’t always need a web or mobile app. Bundling all three leaves developers with folders and dependencies to remove before they start.",
-      "decision": "I made each client an independent option, off by default. That keeps the generated project small, at the cost of maintaining four possible layouts.",
+      "decision": "I made the API the default. Developers can add the web app with --include-next, the mobile app with --include-expo, or both. That keeps unused clients out of each project, but it leaves me with four layouts to maintain and test.",
       "result": "Version 2.0.3 generates the API by itself, with either client, or with both. The template also uses the project name to rename the generated files.",
       "bullet": "Published a .NET template with optional Next.js and Expo clients so teams can generate four project layouts from one package.",
       "proof": "https://www.nuget.org/packages/NextSolution.Template/2.0.3",
