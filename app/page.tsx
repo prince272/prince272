@@ -76,6 +76,29 @@ export default function Home() {
             <div className="cloud-window" />
           </div>
           <canvas />
+          <picture className="coast-coder">
+            <source
+              type="image/avif"
+              media="(max-width: 760px)"
+              srcSet="/images/laptop-400.avif"
+            />
+            <source
+              type="image/avif"
+              srcSet="/images/laptop-400.avif 1x, /images/laptop-640.avif 2x"
+            />
+            <source
+              media="(max-width: 760px)"
+              srcSet="/images/laptop-400.webp"
+            />
+            <img
+              src="/images/laptop-400.webp"
+              srcSet="/images/laptop-400.webp 1x, /images/laptop-640.webp 2x"
+              width={400}
+              height={400}
+              alt=""
+              decoding="async"
+            />
+          </picture>
         </div>
         <div className="wrap heroText">
           <div className="location">

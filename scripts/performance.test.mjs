@@ -9,13 +9,18 @@ test("mobile artwork stays under 64 KiB per theme, with WebP fallbacks", () => {
     ["accra", "day"],
     ["night", "night"],
   ]) {
-    const assets = [scene + "-phone", "clouds-" + sky];
+    const assets = [scene + "-phone", "clouds-" + sky, "laptop-400"];
     const bytes =
       assets.reduce((total, name) => total + size(name + ".avif"), 0) +
       size("prince-192.webp") +
       size("cloud-window.svg");
     assert(bytes <= 64 * 1024, `${scene} mobile assets: ${bytes} bytes`);
-    for (const name of [...assets, scene + "-1500", scene + "-1983"]) {
+    for (const name of [
+      ...assets,
+      "laptop-640",
+      scene + "-1500",
+      scene + "-1983",
+    ]) {
       assert(size(name + ".avif") < size(name + ".webp"), name);
     }
   }
