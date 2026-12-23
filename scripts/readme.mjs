@@ -18,7 +18,7 @@ I’m a ${f.role.toLowerCase()} in ${f.location}. ${f.experience[0].overview} I 
 
 Outside engineering, I use AI tools to make short videos about Ghana. I’m open to ${f.interests}.
 
-[Email me](mailto:${f.email}) · [Portfolio](${f.url}) · [Download my CV](${f.url}${f.cv})
+[Email me](mailto:${f.email}) · [Portfolio](${f.url}) · [Certificates](${f.url}/certificates) · [Download my CV](${f.url}${f.cv})
 `;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url))

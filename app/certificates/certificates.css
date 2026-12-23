@@ -1,0 +1,106 @@
+.certificates-page {
+  padding-block: 8rem calc(8rem + env(safe-area-inset-bottom));
+}
+.certificates-page .link {
+  justify-content: flex-start;
+}
+.certificates-page h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  margin: 1.1rem 0 clamp(2rem, 4.5vw, 4rem);
+}
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2.5rem clamp(1rem, 2vw, 2rem);
+}
+.cert-preview {
+  display: block;
+}
+.cert-paper {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cert-paper img {
+  position: absolute;
+  width: 78%;
+  height: 79%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px #0002);
+  transition: transform var(--nav) var(--ease);
+}
+.cert-paper svg {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  width: 1rem;
+  height: 1rem;
+}
+html[data-motion="running"] .cert-preview:is(:focus-visible, :hover) img {
+  transform: scale(1.045);
+}
+.cert-meta {
+  margin: 1rem 0 0.4rem;
+  color: var(--text);
+  font-size: 0.93rem;
+  font-weight: 530;
+}
+.certificates-page h2 {
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 620;
+}
+.certificates-page p {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+html:has(.cert-dialog[open]) {
+  overflow: hidden;
+}
+.cert-dialog {
+  width: min(92vw, 50rem);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.cert-dialog::backdrop {
+  background: #000a;
+}
+.cert-view {
+  padding: 0.65rem 1.1rem;
+}
+.cert-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.cert-toolbar button:last-child {
+  margin-left: auto;
+}
+.cert-dialog img {
+  object-fit: contain;
+  width: 100%;
+  height: min(56dvh, 68vw);
+  margin: 0.8rem auto 1.2rem;
+}
+@media (max-width: 760px) {
+  .certificates-page {
+    padding-top: 6rem;
+  }
+  .cert-dialog img {
+    height: min(52dvh, 88vw);
+  }
+}

@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { gzipSync } from "node:zlib";
 import { education } from "../components/education.ts";
 const f = JSON.parse(readFileSync("config/facts.json"));
-const routes = ["/", ...f.projects.map((p) => "/work/" + p.slug)];
+const routes = [
+  "/",
+  "/certificates",
+  ...f.projects.map((p) => "/work/" + p.slug),
+];
 const pages = Object.fromEntries(
   routes.map((route) => [
     route,

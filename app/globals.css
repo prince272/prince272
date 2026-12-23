@@ -624,6 +624,43 @@ figcaption,
 .employer .link {
   justify-content: flex-start;
 }
+.certificate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  min-height: 56px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.certificate-link span {
+  display: flex;
+  padding-inline: 0.3rem;
+}
+.certificate-link img {
+  width: 3.5rem;
+  height: 2.7rem;
+  object-fit: contain;
+  background: white;
+  border: 1px solid #0002;
+  border-radius: 0.28rem;
+  box-shadow: 0 2px 6px #0002;
+  transform: rotate(-9deg);
+  transition: transform var(--nav) var(--ease);
+}
+.certificate-link img + img {
+  margin-left: -2.25rem;
+  transform: rotate(0);
+}
+.certificate-link img:last-child {
+  transform: rotate(9deg);
+}
+html[data-motion="running"]
+  .certificate-link:is(:focus-visible, :hover)
+  img:last-child {
+  transform: translate(4px, -4px) rotate(14deg);
+}
 .contributions dl {
   margin: 0;
 }
@@ -812,7 +849,7 @@ pre {
     --pad: 5%;
   }
   .nav a {
-    padding: 0.65rem 0.75rem;
+    padding: 0.65rem 0.55rem;
   }
   .intro {
     max-width: 49%;
@@ -822,6 +859,11 @@ pre {
   }
   .work {
     gap: 2rem;
+  }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .brand span {
+    display: none;
   }
 }
 @media (max-width: 900px) {

@@ -50,6 +50,31 @@ test("facts, project proofs, assets and README agree", () => {
   const words = actual.trim().split(/\s+/).length;
   assert(words >= 120 && words <= 200);
 });
+test("certificates have unique entries and reviewed public previews", () => {
+  const files = new Set();
+  const labels = new Set();
+  for (const item of f.certificates) {
+    assert.match(item.slug, /^[a-z][a-z0-9-]*$/);
+    assert(item.title.trim() && item.issuer.trim() && item.category.trim());
+    assert(
+      Number.isInteger(item.year) && item.year <= new Date().getUTCFullYear(),
+    );
+    const key = [item.title, item.issuer, item.year].join("/");
+    assert(!labels.has(key), "Duplicate certificate");
+    labels.add(key);
+    if (item.source) {
+      const url = new URL(item.source.url);
+      assert(url.protocol === "https:" && !url.username && !url.password);
+      assert(item.source.label.trim());
+    }
+    for (const suffix of [".webp", "-thumb.webp"]) {
+      const name = item.slug + suffix;
+      assert(!files.has(name), "Duplicate certificate file");
+      files.add(name);
+    }
+  }
+  assert.deepEqual(files, new Set(readdirSync("public/images/certificates")));
+});
 test("reject duplicate projects, reversed employment and missing evidence", () => {
   for (const change of [
     (x) => x.projects.push(x.projects[0]),

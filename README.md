@@ -10,4 +10,4 @@ I’m a software engineer in Accra, Ghana. I build C# APIs and .NET background w
 
 Outside engineering, I use AI tools to make short videos about Ghana. I’m open to full-time, part-time, contract and freelance work.
 
-[Email me](mailto:princeowusu.272@gmail.com) · [Portfolio](https://powusu.vercel.app) · [Download my CV](https://powusu.vercel.app/Prince-Owusu-Software-Engineer-CV.pdf)
+[Email me](mailto:princeowusu.272@gmail.com) · [Portfolio](https://powusu.vercel.app) · [Certificates](https://powusu.vercel.app/certificates) · [Download my CV](https://powusu.vercel.app/Prince-Owusu-Software-Engineer-CV.pdf)

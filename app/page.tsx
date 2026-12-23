@@ -187,6 +187,27 @@ export default function Home() {
           {f.qualifications.map((q) => (
             <p key={q}>{q}</p>
           ))}
+          <a
+            className="certificate-link"
+            id="certificates"
+            href="/certificates"
+          >
+            <span aria-hidden="true">
+              {["associate", "aspnet", "academy"].map((slug) => (
+                <img
+                  key={slug}
+                  src={`/images/certificates/${slug}-thumb.webp`}
+                  alt=""
+                  width={70}
+                  height={54}
+                  loading="lazy"
+                  fetchPriority="low"
+                />
+              ))}
+            </span>
+            View all {f.certificates.length} certificates
+            <ArrowRight />
+          </a>
           <h3 id="ai-video">Outside engineering</h3>
           <p>
             I also use AI tools to make{" "}

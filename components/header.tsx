@@ -99,7 +99,10 @@ export function Header({ name, cv }: { name: string; cv: string }) {
     };
   }, [path]);
   const active = (id: string) =>
-    (detail ? "work" : section) === id ? "location" : undefined;
+    (detail ? "work" : path === "/certificates" ? "certificates" : section) ===
+    id
+      ? "location"
+      : undefined;
   return (
     <header>
       <div className="top glass">
@@ -118,6 +121,9 @@ export function Header({ name, cv }: { name: string; cv: string }) {
               {label}
             </a>
           ))}
+          <a href="/certificates" aria-current={active("certificates")}>
+            Certificates
+          </a>
         </nav>
         <div className="tools">
           <MotionButton />
@@ -156,6 +162,15 @@ export function Header({ name, cv }: { name: string; cv: string }) {
                 </a>
               </SheetClose>
             ))}
+            <SheetClose asChild>
+              <a
+                href="/certificates"
+                className="row"
+                aria-current={active("certificates")}
+              >
+                Certificates
+              </a>
+            </SheetClose>
             <SheetClose asChild>
               <a tabIndex={0} href={cv} className="row" download>
                 <FileDown />

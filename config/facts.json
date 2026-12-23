@@ -132,7 +132,88 @@
     "credentialUrl": null
   },
   "qualifications": [
-    "Associate of Science in Computer Science, University of the People (2026)"
+    "Associate of Science in Computer Science, University of the People (2026)",
+    "Diploma in Software Development, OpenLabs Ghana (2024)"
+  ],
+  "certificates": [
+    {
+      "slug": "associate",
+      "title": "Associate of Science in Computer Science",
+      "issuer": "University of the People",
+      "year": 2026,
+      "category": "Education"
+    },
+    {
+      "slug": "communication",
+      "title": "Communication Strategies for a Virtual Age",
+      "issuer": "University of Toronto via Coursera",
+      "year": 2025,
+      "category": "Communication",
+      "source": {
+        "url": "https://www.coursera.org/account/accomplishments/verify/I6NIHMCSXMJ4",
+        "label": "Verify on Coursera"
+      }
+    },
+    {
+      "slug": "software-development",
+      "title": "Diploma in Software Development",
+      "issuer": "OpenLabs Ghana",
+      "year": 2024,
+      "category": "Education"
+    },
+    {
+      "slug": "english",
+      "title": "C1 Advanced English",
+      "issuer": "International English Test",
+      "year": 2024,
+      "category": "Communication"
+    },
+    {
+      "slug": "aspnet",
+      "title": "Build Web Apps with ASP.NET",
+      "issuer": "Codecademy",
+      "year": 2023,
+      "category": "Software"
+    },
+    {
+      "slug": "learn-csharp",
+      "title": "Learn C#",
+      "issuer": "Codecademy",
+      "year": 2023,
+      "category": "Software"
+    },
+    {
+      "slug": "academy",
+      "title": "MTN Ayoba Hackathon · Academy of Ours",
+      "issuer": "MTN Ghana and Ayoba",
+      "year": 2021,
+      "category": "Recognition",
+      "source": {
+        "url": "https://techlabari.com/prince-owusu-wins-2021-mtn-ayoba-hackathon/",
+        "label": "Read about the win"
+      }
+    },
+    {
+      "slug": "innovation",
+      "title": "Ghana Science and Technological Innovation Challenge",
+      "issuer": "Africa Science & Technological Development",
+      "year": 2019,
+      "category": "Participation"
+    },
+    {
+      "slug": "teenpreneurship",
+      "title": "TEENpreneurship · Technology, Creativity & Skills Development",
+      "issuer": "Springboard Road Show Foundation and Legacy & Legacy",
+      "year": 2019,
+      "category": "Participation"
+    },
+    {
+      "slug": "csharp",
+      "title": "C#",
+      "issuer": "Sololearn",
+      "year": 2017,
+      "category": "Software"
+    }
   ],
   "award": "Winner, MTN Ayoba Hackathon 2021 for Academy of Ours"
 }
