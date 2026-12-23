@@ -16,7 +16,9 @@
       mask-image: linear-gradient(90deg, transparent 46%, black 64%);
     }
     .cloud-window {
-      --clouds: url("/images/clouds-day.webp");
+      --clouds: var(--cloud-webp);
+      --cloud-webp: url("/images/clouds-day.webp");
+      --cloud-avif: url("/images/clouds-day.avif");
       --cycle: 26s;
       position: absolute;
       left: calc(var(--coast-left) + 400 * var(--coast-unit));
@@ -26,7 +28,16 @@
       mask: url("/images/cloud-window.svg") center / 100% 100% no-repeat;
     }
     .dark .cloud-window {
-      --clouds: url("/images/clouds-night.webp");
+      --cloud-webp: url("/images/clouds-night.webp");
+      --cloud-avif: url("/images/clouds-night.avif");
+    }
+    @supports (background-image: image-set(url("") type("image/avif"))) {
+      .cloud-window {
+        --clouds: image-set(
+          var(--cloud-avif) type("image/avif"),
+          var(--cloud-webp) type("image/webp")
+        );
+      }
     }
     .cloud-window::before,
     .cloud-window::after {

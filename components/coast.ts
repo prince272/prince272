@@ -114,7 +114,35 @@ function flock(c: Brush, t: number, night: boolean, limit: number) {
     c.restore();
   }
 }
-function surf(c: Brush, t: number, night: boolean) {
+
+// These positions and speeds are fixed for the lifetime of the painting.
+function surfSamples() {
+  return {
+    glints: Array.from({ length: 128 }, (_, i) => ({
+      depth: noise(i + 32) ** 1.3,
+      speed: 1.5 + noise(i + 386) * 2.2,
+      x: 205 + noise(i) * 965,
+    })),
+    foam: Array.from({ length: 78 }, (_, i) => 2 + noise(i) * 6),
+    spray: Array.from({ length: 64 }, (_, i) => ({
+      delay: (i % 3) * 0.25 + noise(i) * 0.36,
+      x: 582 + (i % 3) * 63 + noise(i + 57) * 28,
+      drift: (noise(i + 88) - 0.68) * 52,
+      y: 501 + (i % 3) * 3,
+      height: 5 + 22 * noise(i),
+      radius: 1.1 + noise(i + 16) * 2.5,
+    })),
+  };
+}
+
+function surf(
+  c: Brush,
+  t: number,
+  night: boolean,
+  samples: ReturnType<typeof surfSamples>,
+  left: number,
+  right: number,
+) {
   c.save();
   // Keep moving highlights below the rock line and clear of the beached boats.
   c.beginPath();
@@ -131,13 +159,15 @@ function surf(c: Brush, t: number, night: boolean) {
   c.clip();
   c.lineCap = "round";
   c.strokeStyle = night ? "#ffcb73" : "#fffdf2";
-  for (let i = 0; i < 128; i++) {
-    const depth = noise(i + 32) ** 1.3;
-    const phase = t * (1.5 + noise(i + 386) * 2.2) + i;
-    const x = 205 + noise(i) * 965 + sin(phase) * 6;
-    const y = 493 + 103 * depth + sin(phase * 0.67) * 2;
+  for (let i = 0; i < samples.glints.length; i++) {
+    const point = samples.glints[i];
+    if (point.x + 24 < left || point.x - 8 > right) continue;
+    const phase = t * point.speed + i;
     const shine = (cos(phase) * 0.5 + 0.5) ** 4;
     if (shine < 0.04) continue;
+    const depth = point.depth;
+    const x = point.x + sin(phase) * 6;
+    const y = 493 + 103 * depth + sin(phase * 0.67) * 2;
     c.globalAlpha = shine * (night ? 0.75 : 0.93);
     c.lineWidth = 0.65 + 1.9 * depth;
     c.beginPath();
@@ -157,11 +187,18 @@ function surf(c: Brush, t: number, night: boolean) {
       sin(x * 0.027 - t * 1.7) * 2 +
       2.4 * cos(x * 0.06 + t) -
       Math.max(0, x - 470) * rise * 0.094;
-    for (let i = 0; i < 78; i++) {
+    // On phones most of each crest lies outside the right-hand crop. Include
+    // the segment length and round caps at both edges so no seam appears.
+    const first = Math.max(0, Math.ceil((left - x0 - 14) / 9.5));
+    const end = Math.min(
+      samples.foam.length,
+      Math.ceil((right - x0 + 4) / 9.5),
+    );
+    const fade = sin(PI * age);
+    for (let i = first; i < end; i++) {
       const x = x0 + i * 9.5,
         y = wave(x);
-      const strength =
-        Math.sin(PI * age) * (0.58 + 0.37 * sin(x * 0.05 + t * 2.3));
+      const strength = fade * (0.58 + 0.37 * sin(x * 0.05 + t * 2.3));
       c.globalAlpha = strength * (night ? 0.48 : 0.82);
       c.lineWidth = 0.8 + 2.5 * rise;
       c.beginPath();
@@ -170,7 +207,7 @@ function surf(c: Brush, t: number, night: boolean) {
       c.stroke();
       c.globalAlpha = strength * 0.35;
       c.lineWidth = 1 + rise * 4;
-      const offset = 2 + noise(i) * 6;
+      const offset = samples.foam[i];
       c.beginPath();
       c.moveTo(x, y + offset);
       c.lineTo(x + 7, wave(x + 7) + offset);
@@ -180,17 +217,15 @@ function surf(c: Brush, t: number, night: boolean) {
   c.restore();
   // Short, staggered arcs of spray where swells meet the breakwater.
   c.fillStyle = night ? "#ffd594" : "#fffdf6";
-  for (let i = 0; i < 64; i++) {
-    const group = i % 3;
-    const age = unit((t - group * 0.25 - noise(i) * 0.36) / 4.1);
+  for (const drop of samples.spray) {
+    const age = unit((t - drop.delay) / 4.1);
     if (age > 0.37) continue;
     const u = age / 0.37;
-    const x =
-      582 + group * 63 + noise(i + 57) * 28 + (noise(i + 88) - 0.68) * 52 * u;
-    const y = 501 + group * 3 - 4 * u * (1 - u) * (5 + 22 * noise(i));
+    const x = drop.x + drop.drift * u;
+    if (x + drop.radius < left || x > right) continue;
+    const y = drop.y - 4 * u * (1 - u) * drop.height;
     c.globalAlpha = (1 - u) * 0.85;
-    const radius = 1.1 + noise(i + 16) * 2.5;
-    c.fillRect(x, y, radius, radius * 0.75);
+    c.fillRect(x, y, drop.radius, drop.radius * 0.75);
   }
   c.globalAlpha = 1;
 }
@@ -201,19 +236,24 @@ export function coastScene(canvas: HTMLCanvasElement) {
   if (!context || !host) return;
   const c = context,
     coast = host;
+  const samples = surfSamples();
+  let minX = 0,
+    maxX = 1500;
   let elapsed = 0,
     frame = 0,
     last = 0;
   let night = false,
     limit = 800;
+  let needsPaint = true;
   function render() {
+    needsPaint = false;
     c.save();
     c.resetTransform();
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.restore();
     beacon(c, elapsed, night);
     flock(c, elapsed, night, limit);
-    surf(c, elapsed, night);
+    surf(c, elapsed, night, samples, minX, maxX);
   }
   function resize() {
     const w = coast.clientWidth,
@@ -225,8 +265,10 @@ export function coastScene(canvas: HTMLCanvasElement) {
       1.25,
       Math.sqrt(880000 / (w * h)),
     );
-    canvas.width = Math.round(w * density);
-    canvas.height = Math.round(h * density);
+    const widthPx = Math.round(w * density);
+    const heightPx = Math.round(h * density);
+    if (canvas.width !== widthPx) canvas.width = widthPx;
+    if (canvas.height !== heightPx) canvas.height = heightPx;
     const phone = matchMedia("(max-width: 760px)").matches;
     const left = phone ? (844 * 1500) / 1983 : 0;
     const width = 1500 - left;
@@ -239,6 +281,8 @@ export function coastScene(canvas: HTMLCanvasElement) {
       .map(parseFloat);
     const dx = ((w - width * ratio) * position[0]) / 100 - left * ratio;
     const dy = ((h - 600 * ratio) * position[1]) / 100;
+    minX = -dx / ratio;
+    maxX = (w - dx) / ratio;
     // The clouds pass behind the skyline. Use the same crop and origin as
     // the beacon, but stay in CSS pixels regardless of the canvas density.
     coast.style.setProperty("--coast-unit", ratio + "px");
@@ -253,7 +297,8 @@ export function coastScene(canvas: HTMLCanvasElement) {
       dx * density,
       dy * density,
     );
-    render();
+    needsPaint = true;
+    sync();
   }
   function tick(time: number) {
     frame = requestAnimationFrame(tick);
@@ -264,12 +309,15 @@ export function coastScene(canvas: HTMLCanvasElement) {
   }
   function sync() {
     const root = document.documentElement;
-    const active =
-      root.dataset.motion === "running" &&
-      coast.hasAttribute("data-motion-visible") &&
-      !document.hidden;
+    const visible =
+      coast.hasAttribute("data-motion-visible") && !document.hidden;
+    const active = root.dataset.motion === "running" && visible;
     coast.toggleAttribute("data-clouds-moving", active);
-    night = root.classList.contains("dark");
+    const dark = root.classList.contains("dark");
+    if (dark !== night) {
+      night = dark;
+      needsPaint = true;
+    }
     if (!active) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -277,7 +325,9 @@ export function coastScene(canvas: HTMLCanvasElement) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
-    render();
+    // Leave the last frame intact on pause. Apply a changed theme or crop
+    // once when visible, even if playback is still paused.
+    if (visible && needsPaint) render();
   }
   const changes = new MutationObserver(sync);
   changes.observe(document.documentElement, {
@@ -292,7 +342,6 @@ export function coastScene(canvas: HTMLCanvasElement) {
   sizes.observe(coast);
   document.addEventListener("visibilitychange", sync);
   resize();
-  sync();
   return () => {
     coast.removeAttribute("data-clouds-moving");
     cancelAnimationFrame(frame);

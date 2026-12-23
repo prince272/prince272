@@ -1,36 +1,8 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group";
-import { Button } from "./ui/button";
-import { Check, Copy, MousePointerClick } from "lucide-react";
+import { MousePointerClick } from "lucide-react";
 
-export function CopyEmail({ email }: { email: string }) {
-  const [state, set] = useState(""),
-    timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  async function copy() {
-    clearTimeout(timer.current);
-    try {
-      await navigator.clipboard.writeText(email);
-      set("Copied");
-    } catch {
-      set("Select the address above to copy it.");
-    }
-    timer.current = setTimeout(() => set(""), 4000);
-  }
-  return (
-    <div className="copy">
-      <Button type="button" variant="outline" size="lg" onClick={copy}>
-        {state === "Copied" ? (
-          <Check data-icon="inline-start" />
-        ) : (
-          <Copy data-icon="inline-start" />
-        )}
-        Copy email
-      </Button>
-      <span role="status">{state}</span>
-    </div>
-  );
-}
 export function Ripple() {
   const [mode, set] = useState(true);
   function tap(event: React.MouseEvent<HTMLButtonElement>) {

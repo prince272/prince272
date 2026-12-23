@@ -451,19 +451,34 @@ svg {
     var(--art);
   background-size: cover;
   background-position: 70% center;
-  --art: url(/images/accra-1500.webp);
+  --art: var(--webp);
+  --webp: url(/images/accra-1500.webp);
+  --avif: url(/images/accra-1500.avif);
+}
+/* The pre-paint theme class chooses a single image, including when a
+   saved preference differs from the operating system. */
+@supports (background-image: image-set(url("") type("image/avif"))) {
+  .coast {
+    --art: image-set(
+      var(--avif) type("image/avif"),
+      var(--webp) type("image/webp")
+    );
+  }
 }
 .dark .coast {
-  --art: url(/images/night-1500.webp);
+  --webp: url(/images/night-1500.webp);
+  --avif: url(/images/night-1500.avif);
   --stop: 43%;
   --end: 70%;
 }
 @media (min-width: 1501px), (min-resolution: 1.5dppx) {
   .coast {
-    --art: url(/images/accra-1983.webp);
+    --webp: url(/images/accra-1983.webp);
+    --avif: url(/images/accra-1983.avif);
   }
   .dark .coast {
-    --art: url(/images/night-1983.webp);
+    --webp: url(/images/night-1983.webp);
+    --avif: url(/images/night-1983.avif);
   }
 }
 .heroText {
@@ -856,10 +871,12 @@ pre {
     width: 100%;
     background-image: linear-gradient(var(--sky), transparent 32%), var(--art);
     background-position: 70% center;
-    --art: url(/images/accra-phone.webp);
+    --webp: url(/images/accra-phone.webp);
+    --avif: url(/images/accra-phone.avif);
   }
   .dark .coast {
-    --art: url(/images/night-phone.webp);
+    --webp: url(/images/night-phone.webp);
+    --avif: url(/images/night-phone.avif);
   }
   .location {
     margin-bottom: 1rem;

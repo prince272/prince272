@@ -15,7 +15,6 @@ import {
   Check,
 } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose } from "./ui/sheet";
-import { name, cv } from "@/config/facts.json";
 import { MotionButton } from "./motion";
 
 const sections = [
@@ -55,33 +54,48 @@ function Appearance() {
     </Sheet>
   );
 }
-export function Header() {
+export function Header({ name, cv }: { name: string; cv: string }) {
   const path = usePathname(),
     detail = path.startsWith("/work/");
   const [section, setSection] = useState("intro");
   useEffect(() => {
     if (path !== "/") return;
-    const update = () => {
-      const atEnd =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 5;
-      const current = sections
-        .filter(([id]) => {
-          const el = document.getElementById(id);
-          return (
-            el &&
-            el.getBoundingClientRect().top <= Math.min(innerHeight * 0.36, 290)
-          );
-        })
-        .at(-1);
-      setSection(atEnd ? "contact" : (current?.[0] ?? "intro"));
-    };
-    update();
+    // Section geometry changes on reflow, not on every scroll event.
+    const targets = sections.map(([id]) => document.getElementById(id));
+    let thresholds: number[];
+    let last = "";
+    function update() {
+      const y = window.scrollY;
+      let index = sections.length - 1;
+      while (index > 0 && y < thresholds[index]) index--;
+      const current = sections[index][0];
+      if (current !== last) {
+        last = current;
+        setSection(current);
+      }
+    }
+    function measure() {
+      const offset = window.scrollY - Math.min(window.innerHeight * 0.36, 290);
+      thresholds = targets.map((el) =>
+        el ? el.getBoundingClientRect().top + offset : Infinity,
+      );
+      // A short footer can reach the bottom before it crosses the threshold.
+      const end =
+        document.documentElement.scrollHeight - window.innerHeight - 5;
+      const footer = thresholds.length - 1;
+      thresholds[footer] = Math.min(thresholds[footer], end);
+      update();
+    }
+    measure();
+    const sizes =
+      typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    for (const el of targets) if (el) sizes?.observe(el);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", measure);
     return () => {
+      sizes?.disconnect();
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
     };
   }, [path]);
   const active = (id: string) =>

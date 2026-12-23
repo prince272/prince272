@@ -15,6 +15,8 @@ export function Cover({ p, eager = false }: { p: Project; eager?: boolean }) {
         srcSet={`${base}640.webp 640w, ${base}768.webp 768w, ${base}1200.webp 1200w`}
         sizes="(max-width: 760px) 88vw, (max-width: 1260px) 43vw, 550px"
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "low"}
+        decoding="async"
       />
       <span className="cover-layer" aria-hidden="true">
         <span className="cover-capture" />

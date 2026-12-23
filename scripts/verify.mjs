@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { gzipSync } from "node:zlib";
 import { education } from "../components/education.ts";
 const f = JSON.parse(readFileSync("config/facts.json"));
 const routes = ["/", ...f.projects.map((p) => "/work/" + p.slug)];
@@ -39,6 +40,28 @@ for (const [path, html] of Object.entries(pages)) {
   }
 }
 assert(pages["/"].includes(education(f.education)));
+// Measure the actual static entry point, not every chunk in .next. Separate
+// project demos and legacy-browser polyfills do not load on a modern homepage.
+const scripts = new Set();
+for (const [, tag, file] of pages["/"].matchAll(
+  /(<script\b[^>]*?\bsrc="\/_next\/(static\/[\w./-]+\.js)"[^>]*>)/gi,
+)) {
+  if (!/\bnomodule\b/i.test(tag)) scripts.add(file);
+}
+assert(
+  scripts.size,
+  "No homepage scripts found. Check the build output format.",
+);
+let initialJS = 0;
+for (const file of scripts) {
+  const source = readFileSync(".next/" + file);
+  initialJS += gzipSync(source).length;
+}
+console.log(`Homepage JS: ${initialJS} bytes compressed`);
+assert(
+  initialJS <= 170 * 1024,
+  "Homepage scripts exceed the 170 KiB gzip budget",
+);
 console.log(
   "Verified " +
     routes.length +
