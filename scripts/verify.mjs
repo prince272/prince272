@@ -5,6 +5,7 @@ import { education } from "../components/education.ts";
 const f = JSON.parse(readFileSync("config/facts.json"));
 const routes = [
   "/",
+  "/cv",
   "/certificates",
   ...f.projects.map((p) => "/work/" + p.slug),
 ];
@@ -58,6 +59,47 @@ for (const [path, html] of Object.entries(pages)) {
   }
 }
 assert(pages["/"].includes(education(f.education)));
+// Check the rendered copy, excluding serialized data and metadata.
+const cvText = pages["/cv"]
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+  .split("<main")[1]
+  .split("</main>")[0]
+  .replace(/<[^>]+>/g, " ")
+  .replaceAll("&amp;", "&")
+  .replaceAll("&#x27;", "'")
+  .replaceAll("&quot;", '"')
+  .replace(/\s+/g, " ");
+for (const phrase of [
+  f.name,
+  f.role,
+  f.location,
+  f.email,
+  ...f.experience.flatMap((job) => [
+    job.title,
+    job.company,
+    ...job.bullets,
+    ...job.skills,
+  ]),
+  ...f.projects.flatMap((p) => [p.name, p.bullet, ...p.skills]),
+  education(f.education),
+  ...f.qualifications,
+  f.award,
+].filter(Boolean)) {
+  assert(cvText.includes(phrase), "Missing CV content: " + phrase);
+}
+for (const href of [
+  f.cv,
+  "mailto:" + f.email,
+  f.github,
+  f.linkedin,
+  ...f.projects.flatMap((p) => [p.proof, p.code]),
+]) {
+  for (const path of ["/", "/cv"])
+    assert(
+      pages[path].includes(`href="${href}"`),
+      `Missing link on ${path}: ${href}`,
+    );
+}
 // Measure the actual static entry point, not every chunk in .next. Separate
 // project demos and legacy-browser polyfills do not load on a modern homepage.
 const scripts = new Set();

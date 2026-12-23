@@ -55,6 +55,9 @@ export function Work({ p }: { p: Project }) {
           <a tabIndex={0} className="link muted" href={p.proof}>
             {p.label} <ArrowUpRight />
           </a>
+          <a className="link muted" href={p.code}>
+            {p.codeLabel} <ArrowUpRight />
+          </a>
         </div>
       </div>
     </article>

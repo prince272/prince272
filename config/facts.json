@@ -8,11 +8,12 @@
   "url": "https://powusu.vercel.app",
   "cv": "/Prince-Owusu-Software-Engineer-CV.pdf",
   "interests": "full-time, part-time, contract and freelance work",
-  "intro": "I build web and mobile apps, design the APIs behind them, and help teams automate repetitive tasks.",
+  "intro": "I build APIs with C# and .NET, web apps with Next.js and mobile apps with React Native.",
   "experience": [
     {
       "title": "Backend Engineer, Internal Backoffice",
       "company": "Hubtel",
+      "skills": ["C#", ".NET"],
       "start": "2023-10",
       "end": null,
       "proof": "https://explore.hubtel.com/",
@@ -68,7 +69,7 @@
         "Reanimated"
       ],
       "title": "A ripple that starts under your finger",
-      "summary": "I added press feedback to HeroUI Native and fixed a bug that moved the ripple away from the tap after a scroll.",
+      "summary": "I added a React Native component that measures a button when you press it, so the ripple starts under your finger even after you scroll.",
       "problem": "A button could move when someone scrolled a list. The ripple still used the position recorded when the button was laid out.",
       "decision": "I measured the button when the press began and subtracted its current position from the touch coordinates. That adds a measurement on each press, but the animation now starts where the finger lands.",
       "result": "The maintainers merged the component, examples and documentation in October 2025. I also updated the example app’s screen backgrounds to prevent a white flash during dark-mode transitions.",
@@ -93,7 +94,7 @@
         "Expo"
       ],
       "title": "One template, four project layouts",
-      "summary": "I built a .NET template that starts with an ASP.NET API. Developers can add a Next.js site, an Expo app or both.",
+      "summary": "I published a .NET template with four layouts. Teams can start with an ASP.NET Core API and add a Next.js site, an Expo app or both.",
       "problem": "An API project doesn’t always need a web or mobile app. Bundling all three leaves developers with folders and dependencies to remove before they start.",
       "decision": "I made the API the default. Developers can add the web app with --include-next, the mobile app with --include-expo, or both. That keeps unused clients out of each project, but it leaves me with four layouts to maintain and test.",
       "result": "Version 2.0.3 generates the API by itself, with either client, or with both. The template also uses the project name to rename the generated files.",
@@ -117,7 +118,7 @@
         "ASP.NET Core"
       ],
       "title": "Two downloads, one certificate number",
-      "summary": "I built the C# endpoint that lets learners download a course certificate as a PDF or JPEG and keep the same number on repeat requests.",
+      "summary": "I built a C# endpoint that checks course completion and keeps the same certificate number when a learner downloads another PDF or JPEG.",
       "problem": "A learner who finishes a course may need a printable certificate today and an image to share later. A fresh number for every download would make the same achievement look like separate awards.",
       "decision": "I checked course completion, looked up the learner’s certificate for that course and reused its number. Both exports use one document template. That keeps the fields consistent but requires server-side conversion.",
       "result": "A returning learner gets the same certificate number in either format. The Academy project won the 2021 MTN Ayoba Hackathon. This certificate work followed in 2022.",
