@@ -17,6 +17,13 @@ test("each cover retains a static poster and all motion artwork is local", () =>
 });
 
 test("the coast stops scheduling frames offscreen, while paused and on unmount", () => {
+  for (const asset of [
+    "clouds-day.webp",
+    "clouds-night.webp",
+    "cloud-window.svg",
+  ]) {
+    assert(existsSync("public/images/" + asset), asset);
+  }
   const pending = new Set();
   const observers = [];
   const root = {
@@ -52,6 +59,7 @@ test("the coast stops scheduling frames offscreen, while paused and on unmount",
     },
   };
   let visible = false;
+  let cloudsMoving = false;
   const birds = [];
   const gradient = { addColorStop() {} };
   const brush = new Proxy(
@@ -71,23 +79,39 @@ test("the coast stops scheduling frames offscreen, while paused and on unmount",
     },
     { get: (obj, key) => obj[key] ?? (() => {}) },
   );
+  const placement = new Map();
   const canvas = {
     getContext: () => brush,
     parentElement: {
+      style: {
+        setProperty: (key, value) => placement.set(key, parseFloat(value)),
+      },
       clientWidth: 1440,
       clientHeight: 720,
       hasAttribute: () => visible,
+      toggleAttribute(key, active) {
+        assert.equal(key, "data-clouds-moving");
+        cloudsMoving = active;
+      },
+      removeAttribute() {
+        cloudsMoving = false;
+      },
     },
   };
   Object.assign(globalThis, stubs);
   try {
     const stop = coastScene(canvas);
     assert(canvas.width * canvas.height <= 885000);
+    assert.equal(placement.get("--coast-unit"), 1.2);
+    assert.equal(placement.get("--coast-top"), 0);
+    assert.ok(Math.abs(placement.get("--coast-left") + 252) < 0.01);
+    assert.equal(cloudsMoving, false);
     assert.equal(pending.size, 0);
     const sync = observers[0].fn;
     visible = true;
     sync();
     sync();
+    assert.equal(cloudsMoving, true);
     assert.equal(pending.size, 1);
     const previous = birds.slice();
     assert.equal(previous.length, 6);
@@ -103,22 +127,38 @@ test("the coast stops scheduling frames offscreen, while paused and on unmount",
     assert.equal(pending.size, 1);
     root.dataset.motion = "paused";
     sync();
+    assert.equal(cloudsMoving, false);
     assert.equal(pending.size, 0);
     root.dataset.motion = "running";
     sync();
     assert.equal(pending.size, 1);
     doc.hidden = true;
     doc.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(cloudsMoving, false);
     assert.equal(pending.size, 0);
     doc.hidden = false;
     doc.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(cloudsMoving, true);
     assert.equal(pending.size, 1);
     visible = false;
     sync();
+    assert.equal(cloudsMoving, false);
     assert.equal(pending.size, 0);
+    // The mask and lamp must register with the right-hand phone crop, too.
+    canvas.parentElement.clientWidth = 390;
+    canvas.parentElement.clientHeight = 420;
+    globalThis.matchMedia = (query) => ({
+      matches: query.includes("max-width"),
+    });
+    observers[1].fn();
+    const lampX =
+      placement.get("--coast-left") + 1140 * placement.get("--coast-unit");
+    assert.ok(Math.abs(lampX - 202) < 1, "Phone sky window is offset");
+    assert.equal(placement.get("--coast-top"), 0);
     visible = true;
     sync();
     stop();
+    assert.equal(cloudsMoving, false);
     assert.equal(pending.size, 0);
     assert.equal(observers.length, 0);
     doc.dispatchEvent(new Event("visibilitychange"));

@@ -1,4 +1,81 @@
 /* Motion is progressive. The art and the content still render without JS. */
+.sky {
+  display: none;
+}
+
+/* Both banks travel seaward. Each resets only while the other is opaque.
+   The window is fixed to the painting, underneath the beacon and gulls. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: linear-gradient(black, transparent)) {
+    html:is([data-motion="running"], [data-motion="paused"]) .sky {
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent 46%, black 64%);
+    }
+    .cloud-window {
+      --clouds: url("/images/clouds-day.webp");
+      --cycle: 26s;
+      position: absolute;
+      left: calc(var(--coast-left) + 400 * var(--coast-unit));
+      top: var(--coast-top);
+      width: calc(1100 * var(--coast-unit));
+      height: calc(500 * var(--coast-unit));
+      mask: url("/images/cloud-window.svg") center / 100% 100% no-repeat;
+    }
+    .dark .cloud-window {
+      --clouds: url("/images/clouds-night.webp");
+    }
+    .cloud-window::before,
+    .cloud-window::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--clouds) center / 100% 100% no-repeat;
+      animation: drift var(--cycle) linear infinite;
+      animation-play-state: paused;
+    }
+    .cloud-window::before {
+      animation-delay: calc(var(--cycle) / -2);
+    }
+    .cloud-window::after {
+      animation-name: drift, dissolve;
+    }
+    .coast[data-clouds-moving] .cloud-window::before,
+    .coast[data-clouds-moving] .cloud-window::after {
+      animation-play-state: running;
+    }
+    @media (max-width: 760px) {
+      html:is([data-motion="running"], [data-motion="paused"]) .sky {
+        mask-image: linear-gradient(transparent, black 32%);
+      }
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(6%, 0, 0);
+  }
+  to {
+    transform: translate3d(-9%, -3%, 0);
+  }
+}
+@keyframes dissolve {
+  0%,
+  12%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  43%,
+  57% {
+    opacity: 1;
+  }
+}
+
 .coast canvas {
   display: block;
   width: 100%;

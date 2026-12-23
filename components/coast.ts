@@ -239,6 +239,11 @@ export function coastScene(canvas: HTMLCanvasElement) {
       .map(parseFloat);
     const dx = ((w - width * ratio) * position[0]) / 100 - left * ratio;
     const dy = ((h - 600 * ratio) * position[1]) / 100;
+    // The clouds pass behind the skyline. Use the same crop and origin as
+    // the beacon, but stay in CSS pixels regardless of the canvas density.
+    coast.style.setProperty("--coast-unit", ratio + "px");
+    coast.style.setProperty("--coast-left", dx + "px");
+    coast.style.setProperty("--coast-top", dy + "px");
     limit = ((phone ? -15 : w * 0.55) - dx) / ratio;
     c.setTransform(
       density * ratio,
@@ -263,6 +268,7 @@ export function coastScene(canvas: HTMLCanvasElement) {
       root.dataset.motion === "running" &&
       coast.hasAttribute("data-motion-visible") &&
       !document.hidden;
+    coast.toggleAttribute("data-clouds-moving", active);
     night = root.classList.contains("dark");
     if (!active) {
       cancelAnimationFrame(frame);
@@ -288,6 +294,7 @@ export function coastScene(canvas: HTMLCanvasElement) {
   resize();
   sync();
   return () => {
+    coast.removeAttribute("data-clouds-moving");
     cancelAnimationFrame(frame);
     sizes.disconnect();
     changes.disconnect();

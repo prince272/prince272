@@ -51,6 +51,9 @@ export default function Home() {
       />
       <section className="hero" id="intro" aria-labelledby="name">
         <div className="coast" aria-hidden="true">
+          <div className="sky">
+            <div className="cloud-window" />
+          </div>
           <canvas />
         </div>
         <div className="wrap heroText">
