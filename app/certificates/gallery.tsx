@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import type { facts } from "@/components/data";
+import { CategoryIcon } from "@/components/category-icon";
 
 type Certificate = (typeof facts.certificates)[number];
 const image = (item: Certificate, small = false) =>
@@ -56,7 +57,8 @@ export function CertificateGallery({ items }: { items: Certificate[] }) {
                 />
                 <Maximize2 aria-hidden="true" />
               </div>
-              <div className="cert-meta">
+              <div className="cert-meta with-icon">
+                <CategoryIcon category={item.category} />
                 {item.year} · {item.category}
               </div>
               <h2>{item.title}</h2>

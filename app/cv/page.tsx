@@ -1,4 +1,16 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  CodeXml,
+  Download,
+  FolderOpen,
+  GitBranch,
+  Globe,
+  GraduationCap,
+  Mail,
+  Network,
+  Trophy,
+} from "lucide-react";
 import {
   dateLabel,
   education,
@@ -42,17 +54,25 @@ export default function CV() {
         </Button>
       </div>
       <div className="cv-contact">
-        <a href={"mailto:" + facts.email}>{facts.email}</a>
-        <a href={facts.url}>{new URL(facts.url).hostname}</a>
+        <a href={"mailto:" + facts.email}>
+          <Mail aria-hidden="true" />
+          {facts.email}
+        </a>
+        <a href={facts.url}>
+          <Globe aria-hidden="true" />
+          {new URL(facts.url).hostname}
+        </a>
         <a href={facts.github}>
-          GitHub <ArrowUpRight />
+          <GitBranch aria-hidden="true" /> GitHub
         </a>
         <a href={facts.linkedin}>
-          LinkedIn <ArrowUpRight />
+          <Network aria-hidden="true" /> LinkedIn
         </a>
       </div>
       <section id="experience">
-        <h2>Experience</h2>
+        <h2 className="with-icon">
+          <BriefcaseBusiness aria-hidden="true" /> Experience
+        </h2>
         <div>
           {facts.experience.map((job) => (
             <article key={job.company + job.start}>
@@ -83,7 +103,9 @@ export default function CV() {
         </div>
       </section>
       <section id="projects">
-        <h2>Selected projects</h2>
+        <h2 className="with-icon">
+          <FolderOpen aria-hidden="true" /> Selected projects
+        </h2>
         <div>
           {facts.projects.map((project) => (
             <article key={project.slug}>
@@ -109,11 +131,15 @@ export default function CV() {
         </div>
       </section>
       <section id="skills">
-        <h2>Technical skills</h2>
+        <h2 className="with-icon">
+          <CodeXml aria-hidden="true" /> Technical skills
+        </h2>
         <p>{technicalSkills.join(", ")}</p>
       </section>
       <section id="education">
-        <h2>Education</h2>
+        <h2 className="with-icon">
+          <GraduationCap aria-hidden="true" /> Education
+        </h2>
         <div>
           <p>
             {education(degree)}
@@ -134,7 +160,9 @@ export default function CV() {
       </section>
       {facts.award && (
         <section id="award">
-          <h2>Award</h2>
+          <h2 className="with-icon">
+            <Trophy aria-hidden="true" /> Award
+          </h2>
           <div>
             {awardSource ? (
               <a href={awardSource}>

@@ -233,8 +233,13 @@ html[data-motion="paused"]
   }
   html[data-motion="running"]
     :is(.link, .pill, .row, .reading h3 a):is(:hover, :focus-visible)
-    svg {
+    .lucide-arrow-up-right {
     transform: translate(3px, -3px);
+  }
+  html[data-motion="running"]
+    :is(.nav a, .row, .tools .pill):is(:hover, :focus-visible)
+    svg {
+    transform: translateY(-1px) scale(1.08);
   }
   html[data-motion="running"]
     :is(.link, .milestone):is(:hover, :focus-visible)

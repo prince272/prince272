@@ -4,7 +4,9 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   House,
-  ArrowUpRight,
+  FolderOpen,
+  UserRound,
+  FileBadge,
   Sun,
   Moon,
   Monitor,
@@ -19,12 +21,16 @@ import { Sheet, SheetTrigger, SheetContent, SheetClose } from "./ui/sheet";
 import { MotionButton } from "./motion";
 
 const sections = [
-  ["intro", "Home"],
-  ["experience", "Experience"],
-  ["work", "Work"],
-  ["about", "About"],
-  ["contact", "Contact"],
-];
+  ["intro", "Home", House],
+  ["experience", "Experience", BriefcaseBusiness],
+  ["work", "Work", FolderOpen],
+  ["about", "About", UserRound],
+  ["contact", "Contact", Mail],
+] as const;
+
+const dock = sections.filter(
+  ([id]) => id === "intro" || id === "work" || id === "contact",
+);
 function Appearance() {
   const { theme, setTheme } = useTheme();
   return (
@@ -113,15 +119,18 @@ export function Header({ name, cv }: { name: string; cv: string }) {
           <span>{name}</span>
         </a>
         <nav className="nav" aria-label="Main">
-          {sections.slice(0, 4).map(([id, label]) => (
+          {sections.slice(0, 4).map(([id, label, Icon]) => (
             <a tabIndex={0} key={id} href={"/#" + id} aria-current={active(id)}>
+              <Icon aria-hidden="true" />
               {label}
             </a>
           ))}
           <a href="/certificates" aria-current={active("certificates")}>
+            <FileBadge aria-hidden="true" />
             Certificates
           </a>
           <a href="/cv" aria-current={active("cv")}>
+            <FileText aria-hidden="true" />
             CV
           </a>
         </nav>
@@ -134,31 +143,33 @@ export function Header({ name, cv }: { name: string; cv: string }) {
             href="/#contact"
             aria-current={active("contact")}
           >
-            Contact <ArrowUpRight />
+            <Mail aria-hidden="true" /> Contact
           </a>
         </div>
       </div>
       <nav className="dock glass" aria-label="Mobile">
-        {[House, BriefcaseBusiness, Mail].map((Icon, i) => {
-          const [id, label] = sections[[0, 2, 4][i]];
-          return (
-            <a tabIndex={0} key={id} aria-current={active(id)} href={"/#" + id}>
-              <Icon />
-              {label}
-            </a>
-          );
-        })}
+        {dock.map(([id, label, Icon]) => (
+          <a tabIndex={0} key={id} aria-current={active(id)} href={"/#" + id}>
+            <Icon aria-hidden="true" />
+            {label}
+          </a>
+        ))}
         <Sheet>
           <SheetTrigger>
             <Menu />
             Menu
           </SheetTrigger>
           <SheetContent title={name}>
-            {sections.slice(1).map(([id, label]) => (
+            {sections.slice(1).map(([id, label, Icon]) => (
               <SheetClose asChild key={id}>
-                <a tabIndex={0} className="row" href={"/#" + id}>
+                <a
+                  tabIndex={0}
+                  className="row"
+                  href={"/#" + id}
+                  aria-current={active(id)}
+                >
+                  <Icon aria-hidden="true" />
                   {label}
-                  <ArrowUpRight className="end" />
                 </a>
               </SheetClose>
             ))}
@@ -168,6 +179,7 @@ export function Header({ name, cv }: { name: string; cv: string }) {
                 className="row"
                 aria-current={active("certificates")}
               >
+                <FileBadge aria-hidden="true" />
                 Certificates
               </a>
             </SheetClose>

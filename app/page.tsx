@@ -7,6 +7,14 @@ import {
   Mail,
   ArrowRight,
   FileText,
+  CalendarDays,
+  ChartNoAxesColumn,
+  Clapperboard,
+  CodeXml,
+  GitBranch,
+  GraduationCap,
+  Network,
+  Trophy,
 } from "lucide-react";
 import {
   facts as f,
@@ -97,7 +105,8 @@ export default function Home() {
         <div className="wrap section split experience">
           <div className="reading employer">
             <h2>Experience</h2>
-            <div className="sub">
+            <div className="sub with-icon">
+              <CalendarDays aria-hidden="true" />
               {dateLabel(job.start)} –{" "}
               {job.end ? dateLabel(job.end) : "Present"}
             </div>
@@ -114,7 +123,10 @@ export default function Home() {
           <div className="reading contributions">
             <p>{job.overview}</p>
             <section className="platform" aria-labelledby="platform-title">
-              <h3 id="platform-title">{job.company}’s reported figures</h3>
+              <h3 className="with-icon" id="platform-title">
+                <ChartNoAxesColumn aria-hidden="true" />
+                {job.company}’s reported figures
+              </h3>
               <div className="reports">
                 {job.reports.map((report) => (
                   <a href={report.url} key={report.url}>
@@ -140,7 +152,9 @@ export default function Home() {
             </dl>
           </div>
           <div className="reading practice">
-            <h3 id="skills">Technical skills</h3>
+            <h3 className="with-icon" id="skills">
+              <CodeXml aria-hidden="true" /> Technical skills
+            </h3>
             <p className="stack">{technicalSkills.join(", ")}</p>
             {f.projects.map((p) => (
               <a
@@ -164,7 +178,7 @@ export default function Home() {
         <div className="heading">
           <h2>Selected work</h2>
           <a tabIndex={0} className="link" href={f.github}>
-            GitHub <ArrowUpRight />
+            <GitBranch aria-hidden="true" /> GitHub <ArrowUpRight />
           </a>
         </div>
         {f.projects.map((p) => (
@@ -189,7 +203,9 @@ export default function Home() {
             details people notice when something goes wrong, like a second
             download that gives a learner a different certificate number.
           </p>
-          <h3 id="credentials">Education</h3>
+          <h3 className="with-icon" id="credentials">
+            <GraduationCap aria-hidden="true" /> Education
+          </h3>
           <p>
             {education(e)}{" "}
             {e.credentialUrl && (
@@ -203,7 +219,9 @@ export default function Home() {
           ))}
           {f.award && (
             <>
-              <h3 id="news">Award</h3>
+              <h3 className="with-icon" id="news">
+                <Trophy aria-hidden="true" /> Award
+              </h3>
               <p>
                 <a href={academy?.extra}>{f.award}</a>
               </p>
@@ -230,7 +248,9 @@ export default function Home() {
             View all {f.certificates.length} certificates
             <ArrowRight />
           </a>
-          <h3 id="ai-video">Outside engineering</h3>
+          <h3 className="with-icon" id="ai-video">
+            <Clapperboard aria-hidden="true" /> Outside engineering
+          </h3>
           <p>
             I also use AI tools to make{" "}
             <a tabIndex={0} href="https://www.tiktok.com/@pastinpower">
@@ -258,10 +278,10 @@ export default function Home() {
                 className={buttonVariants({ variant: "outline", size: "lg" })}
               />
               <a tabIndex={0} className="link" href={f.linkedin}>
-                LinkedIn <ArrowUpRight />
+                <Network aria-hidden="true" /> LinkedIn <ArrowUpRight />
               </a>
               <a tabIndex={0} className="link" href={f.github}>
-                GitHub <ArrowUpRight />
+                <GitBranch aria-hidden="true" /> GitHub <ArrowUpRight />
               </a>
             </div>
           </div>

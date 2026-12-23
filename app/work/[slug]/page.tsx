@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Download, Mail } from "lucide-react";
-import { facts as f, dateLabel } from "@/components/data";
+import { facts as f } from "@/components/data";
 import { Ripple, Template } from "@/components/actions";
-import { Cover } from "@/components/work";
+import { Cover, ProjectMeta } from "@/components/work";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -44,9 +44,7 @@ export default async function Case(props: Props) {
       </a>
       <div className="caseTitle">
         <div>
-          <div className="sub">
-            {p.category} · {dateLabel(p.date)}
-          </div>
+          <ProjectMeta p={p} />
           <h1>{p.name}</h1>
           <p className="lead">{p.summary}</p>
           <p className="stack">{p.skills.join(" / ")}</p>
