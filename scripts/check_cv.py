@@ -31,7 +31,9 @@ def check_reading_order(text, facts):
     for project in sorted(facts["projects"], key=lambda p: p["date"], reverse=True):
         expected.extend([project["name"], month(project["date"]), project["bullet"],
                          project["label"], project["codeLabel"]])
-    expected.extend(["Technical skills", "Education", degree(facts["education"]),
+    projects = sorted(facts["projects"], key=lambda p: p["date"])
+    skills = dict.fromkeys(skill for entry in [*facts["experience"], *projects] for skill in entry["skills"])
+    expected.extend(["Technical skills", ", ".join(skills), "Education", degree(facts["education"]),
                      *facts["qualifications"]])
     if facts.get("award"):
         expected.extend(["Award", facts["award"]])

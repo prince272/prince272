@@ -164,9 +164,10 @@ class Page:
             self.links([(project["label"], project["proof"]), (project["codeLabel"], project["code"])])
 
         self.section("Technical skills")
-        skills = list(dict.fromkeys(s for p in reversed(projects) for s in p["skills"]))
-        if any(".NET" in b for job in facts["experience"] for b in job["bullets"]):
-            skills.insert(1, ".NET")
+        skills = list(dict.fromkeys(
+            skill for entry in [*facts["experience"], *reversed(projects)]
+            for skill in entry["skills"]
+        ))
         self.top += 5
         self.paragraph(", ".join(skills))
 

@@ -12,6 +12,7 @@ import {
   BriefcaseBusiness,
   Mail,
   FileDown,
+  FileText,
   Check,
 } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose } from "./ui/sheet";
@@ -19,8 +20,8 @@ import { MotionButton } from "./motion";
 
 const sections = [
   ["intro", "Home"],
-  ["work", "Work"],
   ["experience", "Experience"],
+  ["work", "Work"],
   ["about", "About"],
   ["contact", "Contact"],
 ];
@@ -55,8 +56,7 @@ function Appearance() {
   );
 }
 export function Header({ name, cv }: { name: string; cv: string }) {
-  const path = usePathname(),
-    detail = path.startsWith("/work/");
+  const path = usePathname();
   const [section, setSection] = useState("intro");
   useEffect(() => {
     if (path !== "/") return;
@@ -98,11 +98,8 @@ export function Header({ name, cv }: { name: string; cv: string }) {
       window.removeEventListener("resize", measure);
     };
   }, [path]);
-  const active = (id: string) =>
-    (detail ? "work" : path === "/certificates" ? "certificates" : section) ===
-    id
-      ? "location"
-      : undefined;
+  const current = path === "/" ? section : path.split("/")[1];
+  const active = (id: string) => (current === id ? "location" : undefined);
   return (
     <header>
       <div className="top glass">
@@ -124,6 +121,9 @@ export function Header({ name, cv }: { name: string; cv: string }) {
           <a href="/certificates" aria-current={active("certificates")}>
             Certificates
           </a>
+          <a href="/cv" aria-current={active("cv")}>
+            CV
+          </a>
         </nav>
         <div className="tools">
           <MotionButton />
@@ -140,7 +140,7 @@ export function Header({ name, cv }: { name: string; cv: string }) {
       </div>
       <nav className="dock glass" aria-label="Mobile">
         {[House, BriefcaseBusiness, Mail].map((Icon, i) => {
-          const [id, label] = sections[[0, 1, 4][i]];
+          const [id, label] = sections[[0, 2, 4][i]];
           return (
             <a tabIndex={0} key={id} aria-current={active(id)} href={"/#" + id}>
               <Icon />
@@ -169,6 +169,12 @@ export function Header({ name, cv }: { name: string; cv: string }) {
                 aria-current={active("certificates")}
               >
                 Certificates
+              </a>
+            </SheetClose>
+            <SheetClose asChild>
+              <a href="/cv" className="row" aria-current={active("cv")}>
+                <FileText />
+                View CV
               </a>
             </SheetClose>
             <SheetClose asChild>
