@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 import pymupdf
 from pypdf import PdfReader
 
-from cv import OUTPUT, W, H, build, degree, month, read_facts
+from cv import OUTPUT, W, H, build, degree, featured_certificates, month, read_facts
 
 
 def require(condition, message):
@@ -34,7 +34,7 @@ def check_reading_order(text, facts):
     projects = sorted(facts["projects"], key=lambda p: p["date"])
     skills = dict.fromkeys(skill for entry in [*facts["experience"], *projects] for skill in entry["skills"])
     expected.extend(["Technical skills", ", ".join(skills), "Education", degree(facts["education"]),
-                     *facts["qualifications"]])
+                     *facts["qualifications"], *(label for label, _ in featured_certificates(facts))])
     if facts.get("award"):
         expected.extend(["Award", facts["award"]])
     remaining = normalize(text)
@@ -65,6 +65,8 @@ def check_links(page, facts):
         expected[project["code"]] = project["codeLabel"]
     if url := facts["education"]["credentialUrl"]:
         expected[url] = "View credential"
+    for label, url in featured_certificates(facts):
+        expected[url] = label
     links = page.get_links()
     require(len(links) == len(expected), "Unexpected number of links")
     for link in links:

@@ -51,6 +51,13 @@ def degree(edu):
     return f"{edu['program']}, {edu['school']} — {state}."
 
 
+def featured_certificates(facts):
+    for item in facts["certificates"]:
+        if item.get("showOnCV"):
+            yield (f"{item['title']}, {item['issuer']} ({item['year']})",
+                   f"{facts['url']}/certificates#{item['slug']}")
+
+
 def width(text, size, bold=False):
     return pdfmetrics.stringWidth(text, "VeraBold" if bold else "Vera", size)
 
@@ -88,7 +95,7 @@ class Page:
         return end
 
     def section(self, name):
-        self.top += self.size * 3.05
+        self.top += self.size * 2.65
         end = self.text(LEFT, name, 13, BLUE, True)
         self.pdf.setStrokeColor(RULE)
         self.pdf.setLineWidth(0.7)
@@ -180,6 +187,9 @@ class Page:
         for qualification in facts["qualifications"]:
             self.top += 5
             self.paragraph(qualification)
+        for label, href in featured_certificates(facts):
+            self.top += self.size * 1.8
+            self.text(LEFT, label, self.size, href=href)
 
         if facts.get("award"):
             self.section("Award")

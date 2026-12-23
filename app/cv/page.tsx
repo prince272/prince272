@@ -12,6 +12,7 @@ import {
   Trophy,
 } from "lucide-react";
 import {
+  cvCertificates,
   dateLabel,
   education,
   facts,
@@ -152,6 +153,11 @@ export default function CV() {
           </p>
           {facts.qualifications.map((q) => (
             <p key={q}>{q}</p>
+          ))}
+          {cvCertificates.map((item) => (
+            <p key={item.href}>
+              <a href={item.href}>{item.label}</a>
+            </p>
           ))}
           <a className="cv-collection" href="/certificates">
             View all {facts.certificates.length} certificates <ArrowUpRight />

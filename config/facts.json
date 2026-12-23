@@ -18,6 +18,7 @@
         ".NET",
         "ASP.NET Core",
         "Entity Framework Core",
+        "LINQ",
         "Razor",
         "JavaScript",
         "xUnit"
@@ -44,19 +45,31 @@
       ],
       "bullets": [
         "Built C# APIs and Razor views for finance and support at Hubtel, which reported over 5.5 million daily transactions in May 2026.",
-        "Enabled finance teams to filter transactions, track refunds and request reconciliation reports in CSV and Excel.",
+        "Used LINQ to filter balance history and load one page at a time. Added refund tracking and report exports for finance teams.",
         "Built onboarding tools for businesses, retailers and delivery riders, including document uploads and email history.",
-        "Contributed 47 API operations for order support and merchant settlements. Added over 3,000 automated tests across Hubtel’s internal applications."
+        "Contributed 47 API operations for order support and merchant settlements. Added over 3,000 automated tests across internal applications."
       ],
       "overview": "At Hubtel, I build web applications and .NET APIs that help teams reconcile payments, investigate customer issues and onboard new partners. I’ve contributed over 3,000 automated tests across Hubtel’s internal applications.",
+      "examples": [
+        {
+          "date": "2026-10",
+          "skillFocus": "Preventing duplicate imports",
+          "detail": "I built an Excel import that reads two worksheets and matches references regardless of capitalization. My regression test checks that a second upload updates one record and creates no new ones."
+        },
+        {
+          "date": "2025-07",
+          "skillFocus": "Loading account history",
+          "detail": "I used LINQ and Entity Framework Core to filter balance history by date. The database counts all matching records but sends back only the page a staff member requested."
+        }
+      ],
       "contributions": [
         {
           "title": "Payment reconciliation",
-          "detail": "I connected four settlement screens to exports that keep the selected account and date range. I also built APIs for finance teams to track refunds and request reconciliation reports in the background."
+          "detail": "I connected four settlement screens to exports that keep the selected account and date range. Finance teams can track refunds and request CSV and Excel reports in the background."
         },
         {
           "title": "Airtime order support",
-          "detail": "I built a search page that shows an airtime order’s network status and refund status side by side. Support staff can filter by either status and check the amount and payment date on the same screen."
+          "detail": "I built a search page that shows network and refund status side by side. Support staff can filter by either status and check the amount and payment date on the same screen."
         },
         {
           "title": "Partner onboarding",
@@ -102,15 +115,21 @@
       "date": "2025-01",
       "skills": [
         "ASP.NET Core",
+        "SQL Server",
+        "OpenAPI",
         "Next.js",
         "Expo"
       ],
       "title": "One template, four project layouts",
-      "summary": "I published a .NET template with four layouts. Teams can start with an ASP.NET Core API and add a Next.js site, an Expo app or both.",
+      "summary": "I published a .NET template with four layouts. It sets up an ASP.NET Core API with SQL Server and OpenAPI documentation. Teams can add a Next.js site, an Expo app or both.",
       "problem": "An API project doesn’t always need a web or mobile app. Bundling all three leaves developers with folders and dependencies to remove before they start.",
-      "decision": "I made the API the default. Developers can add the web app with --include-next, the mobile app with --include-expo, or both. That keeps unused clients out of each project, but it leaves me with four layouts to maintain and test.",
+      "decision": "I made the API the default, configured Entity Framework Core for SQL Server and added Swagger UI so developers can explore the endpoints. Teams can add the web app with --include-next, the mobile app with --include-expo, or both. That keeps unused clients out of each project, but leaves four layouts to maintain and test.",
       "result": "Version 2.0.3 generates the API by itself, with either client, or with both. The template also uses the project name to rename the generated files.",
-      "bullet": "Published a .NET template with optional Next.js and Expo clients so teams can generate four project layouts from one package.",
+      "bullet": "Published a .NET template with SQL Server, OpenAPI documentation and four project layouts using optional Next.js and Expo clients.",
+      "implementation": {
+        "label": "Database and API setup",
+        "url": "https://github.com/prince272/nextsolution/blob/e87e01389da12cd8ec007e5a39d1f2ede3785845/src/Next-Solution.WebApi/Program.cs#L85-L88"
+      },
       "proof": "https://www.nuget.org/packages/NextSolution.Template/2.0.3",
       "label": "NuGet release",
       "code": "https://github.com/prince272/nextsolution/blob/e87e01389da12cd8ec007e5a39d1f2ede3785845/.template.config/template.json",
@@ -188,6 +207,7 @@
       "title": "C1 Advanced English",
       "issuer": "International English Test",
       "year": 2024,
+      "showOnCV": true,
       "category": "Communication"
     },
     {

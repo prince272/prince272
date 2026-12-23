@@ -813,6 +813,25 @@ html[data-motion="running"]
 .milestone small {
   display: block;
 }
+.practice summary {
+  cursor: pointer;
+  list-style: none;
+}
+.practice summary::-webkit-details-marker {
+  display: none;
+}
+.practice details[open] summary {
+  border-color: transparent;
+}
+.practice details[open] summary svg {
+  rotate: 180deg;
+}
+.practice details p {
+  font-size: 1rem;
+  margin-top: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
 .milestone:hover strong,
 .work h3:hover a {
   text-decoration: underline;
