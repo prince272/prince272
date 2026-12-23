@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 0 1100 500" width="1100" height="500">
+  <!-- Fixed shoreline silhouette in the same coordinates as coast.ts. -->
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="400" x2="1500" y1="0" y2="0">
+      <stop offset=".09" stop-color="white" stop-opacity="0"/>
+      <stop offset=".28" stop-color="white"/>
+      <stop offset=".75" stop-color="white"/>
+      <stop offset=".9" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="348" y2="475">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade">
+      <rect x="400" width="1100" height="500" fill="url(#horizon)"/>
+    </mask>
+    <filter id="soften" x="-2%" y="-3%" width="104%" height="106%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" mask="url(#fade)" filter="url(#soften)" d="
+    M400 -12 H1410 V0 L1363 19 1342 56 1410 49 V72
+    Q1293 48 1261 119 L1339 110 1281 190 1260 230 1307 203 1302 256
+    1364 212 1360 278 1324 289 1252 307 1219 333 1180 327
+    1170 182 1178 175 1176 152 1164 146 1164 125
+    Q1159 113 1146 110 L1140 88 1134 111
+    Q1121 115 1116 134 L1116 146 1103 153 1102 178 1111 183
+    1102 333 1080 328 1030 314 955 348 961 380 941 378 889 399
+    893 418 813 411 795 429 754 434 740 448 699 438 673 462 596 477
+    H400 Z"/>
+</svg>
