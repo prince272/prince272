@@ -27,6 +27,18 @@ function validate(f) {
     for (const d of [j.start, j.end].filter(Boolean))
       assert.match(d, /^\d{4}-(0[1-9]|1[012])$/);
     assert(j.start && (!j.end || j.end >= j.start), "Invalid dates");
+    for (const href of [j.proof, j.context.url]) {
+      const u = new URL(href);
+      assert(u.protocol === "https:" && !u.username && !u.password);
+    }
+    assert(j.overview.trim() && j.context.label.trim());
+    assert(j.contributions.length, "Missing work examples");
+    const titles = new Set();
+    for (const { title, detail } of j.contributions) {
+      assert(title.trim() && detail.trim(), "Incomplete work example");
+      assert(!titles.has(title), "Duplicate work example");
+      titles.add(title);
+    }
   }
   assert(existsSync("public" + f.cv));
   education(f.education);
@@ -42,6 +54,8 @@ test("reject duplicate projects, reversed employment and missing evidence", () =
   for (const change of [
     (x) => x.projects.push(x.projects[0]),
     (x) => (x.experience[0].end = "2000-02"),
+    (x) => (x.experience[0].contributions[0].detail = ""),
+    (x) => (x.experience[0].context.url = "file:///private"),
     (x) => (x.projects[0].proof = ""),
   ]) {
     const copy = structuredClone(f);

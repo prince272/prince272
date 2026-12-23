@@ -8,7 +8,7 @@ export function profile(f) {
   ].map((slug) => f.projects.find((p) => p.slug === slug));
   return `# 👋 I’m ${f.name}
 
-I’m a ${f.role.toLowerCase()} in ${f.location}. I build .NET APIs and background workers for operations teams at ${f.experience[0].company}. I also work with TypeScript and React Native.
+I’m a ${f.role.toLowerCase()} in ${f.location}. ${f.experience[0].overview} I also work with TypeScript and React Native.
 
 ## 🔎 Three changes you can inspect
 

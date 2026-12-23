@@ -16,12 +16,35 @@
       "start": "2023-10",
       "end": null,
       "proof": "https://explore.hubtel.com/",
+      "context": {
+        "label": "Hubtel’s payment tools for businesses",
+        "url": "https://explore.hubtel.com/sell-from-your-phone/"
+      },
       "bullets": [
-        "Build C# APIs and scheduled jobs for Hubtel’s internal operations tools.",
-        "Made a .NET worker’s wait cancellable so it can shut down between runs. Added a test with a failing dependency.",
-        "Added conditional validation rules and tested which inputs the API should accept or reject."
+        "Build C# APIs and .NET background workers for payment reporting and refund requests.",
+        "Added background exports that preserve the date, status and payment type filters from a payment search.",
+        "Fixed a date filter that included next-day payments and added a regression test covering both sides of midnight.",
+        "Added tests for missing refunds, failed requests and service timeouts."
       ],
-      "overview": "I build C# APIs and scheduled jobs for the tools our operations teams use. I changed a .NET worker so it can stop while it’s waiting for the next run. I also added a test with a dependency that throws an exception."
+      "overview": "I build C# APIs and .NET background workers for Hubtel’s operations teams. They use these tools to look up payments, prepare reports and handle refund requests.",
+      "contributions": [
+        {
+          "title": "Payment history exports",
+          "detail": "I added an API that queues payment history downloads. The report runs in the background and uses the same date, status and payment type filters as the on-screen list."
+        },
+        {
+          "title": "Payments around midnight",
+          "detail": "I fixed a date filter that could include payments from the next day. My regression test keeps a payment at 11:59 p.m. in the results and leaves out one at 8 a.m. the next morning."
+        },
+        {
+          "title": "Refund requests",
+          "detail": "I worked on APIs for customer and merchant refunds. I wrote tests for missing refund records and checked the status and message the API returns when a request fails or times out."
+        },
+        {
+          "title": "Scheduled jobs",
+          "detail": "I made a .NET worker’s wait cancellable so it can shut down between runs. I also wrote a test that simulates a dependency failing."
+        }
+      ]
     }
   ],
   "projects": [

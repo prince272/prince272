@@ -98,20 +98,35 @@ export default function Home() {
         ))}
       </section>
       <section id="experience" className="soft">
-        <div className="wrap section split">
-          <h2>Experience</h2>
-          <div className="reading">
+        <div className="wrap section split experience">
+          <div className="reading employer">
+            <h2>Experience</h2>
             <div className="sub">
               {dateLabel(job.start)} –{" "}
               {job.end ? dateLabel(job.end) : "Present"}
             </div>
             <h3>
-              <a tabIndex={0} href={job.proof}>
+              <a href={job.proof}>
                 {job.company} <ArrowUpRight />
               </a>
             </h3>
-            <h4>{job.title}</h4>
+            <p className="job-title">{job.title}</p>
+            <a className="link" href={job.context.url}>
+              {job.context.label} <ArrowUpRight />
+            </a>
+          </div>
+          <div className="reading contributions">
             <p>{job.overview}</p>
+            <dl>
+              {job.contributions.map(({ title, detail }) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="reading practice">
             <h3 id="skills">Skills in practice</h3>
             {f.projects.map((p) => (
               <a

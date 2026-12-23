@@ -1,6 +1,6 @@
 # 👋 I’m Prince Owusu
 
-I’m a software engineer in Accra, Ghana. I build .NET APIs and background workers for operations teams at Hubtel. I also work with TypeScript and React Native.
+I’m a software engineer in Accra, Ghana. I build C# APIs and .NET background workers for Hubtel’s operations teams. They use these tools to look up payments, prepare reports and handle refund requests. I also work with TypeScript and React Native.
 
 ## 🔎 Three changes you can inspect
 

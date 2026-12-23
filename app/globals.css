@@ -606,6 +606,56 @@ figcaption,
 .reading h3 {
   font-size: clamp(1.6rem, 2.3vw, 2rem);
 }
+.employer .sub {
+  margin: 2rem 0 0.25rem;
+}
+.employer h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+.employer .job-title {
+  margin: 0.35rem 0 0.6rem;
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.35;
+}
+.employer .link {
+  justify-content: flex-start;
+}
+.contributions dl {
+  margin: 0;
+}
+.contributions dt {
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  margin: 1.45rem 0 0.25rem;
+}
+.contributions dd {
+  margin: 0;
+  color: var(--text);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+@media (min-width: 761px) {
+  .experience {
+    grid-template-rows: auto 1fr;
+    row-gap: 2.5rem;
+  }
+  .contributions {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+@media (max-width: 1080px) {
+  .practice .milestone {
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+  }
+  .practice time {
+    grid-column: 1 / -1;
+  }
+}
 .milestone {
   display: grid;
   grid-template-columns: 5rem 1fr 24px;
