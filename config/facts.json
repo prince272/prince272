@@ -13,7 +13,15 @@
     {
       "title": "Backend Engineer, Internal Backoffice",
       "company": "Hubtel",
-      "skills": ["C#", ".NET"],
+      "skills": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "Razor",
+        "JavaScript",
+        "xUnit"
+      ],
       "start": "2023-10",
       "end": null,
       "proof": "https://explore.hubtel.com/",
@@ -35,24 +43,28 @@
         }
       ],
       "bullets": [
-        "Helped build merchant tools at Hubtel, which reported processing over 5.5 million transactions a day in May 2026.",
-        "Contributed 47 .NET API operations and 145 automated tests for order support and merchant settlements.",
-        "Enabled staff to trace disputed orders through order history, stock and delivery records.",
-        "Combined two Excel worksheets in one import that updates matching records on repeat uploads."
+        "Built C# APIs and Razor views for finance and support at Hubtel, which reported over 5.5 million daily transactions in May 2026.",
+        "Enabled finance teams to filter transactions, track refunds and request reconciliation reports in CSV and Excel.",
+        "Built onboarding tools for businesses, retailers and delivery riders, including document uploads and email history.",
+        "Contributed 47 API operations for order support and merchant settlements. Added over 3,000 automated tests across Hubtel’s internal applications."
       ],
-      "overview": "I helped build Hubtel’s merchant support and settlement tools, contributing 47 .NET API operations and 145 automated tests.",
+      "overview": "At Hubtel, I build web applications and .NET APIs that help teams reconcile payments, investigate customer issues and onboard new partners. I’ve contributed over 3,000 automated tests across Hubtel’s internal applications.",
       "contributions": [
         {
-          "title": "Investigating order disputes",
-          "detail": "I gave support staff a way to trace disputed orders by checking the order history, stock levels and delivery records."
+          "title": "Payment reconciliation",
+          "detail": "I connected four settlement screens to exports that keep the selected account and date range. I also built APIs for finance teams to track refunds and request reconciliation reports in the background."
         },
         {
-          "title": "Setting up merchant settlements",
-          "detail": "I built tools for staff to find a business or branch and set up or update the account where it receives payments."
+          "title": "Airtime order support",
+          "detail": "I built a search page that shows an airtime order’s network status and refund status side by side. Support staff can filter by either status and check the amount and payment date on the same screen."
         },
         {
-          "title": "Two worksheets, one upload",
-          "detail": "I built an Excel import that reads both sheets together. Uploading the same reference again updates the existing record, even if the capitalization changes."
+          "title": "Partner onboarding",
+          "detail": "I built tools for onboarding businesses, retailers and delivery riders. Staff can update partner records, collect documents and review earlier emails before following up."
+        },
+        {
+          "title": "Merchant operations",
+          "detail": "I contributed 47 API operations for order support and settlement setup. I also added monthly sales totals by branch, with separate amounts for mobile money, card and cash payments."
         }
       ]
     }

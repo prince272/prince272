@@ -175,7 +175,7 @@ class Page:
         self.top += 5
         self.paragraph(degree(facts["education"]))
         if link := facts["education"]["credentialUrl"]:
-            self.top += self.size * 1.4
+            self.top += self.size * 1.6
             self.links([("View credential", link)])
         for qualification in facts["qualifications"]:
             self.top += 5
