@@ -25,6 +25,15 @@ export default {
         ],
       },
       {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         source: "/Prince-Owusu-Software-Engineer-CV.pdf",
         headers: [
           { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },

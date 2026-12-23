@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { facts as f, education, dateLabel } from "@/components/data";
 import { Work } from "@/components/work";
-import { CopyEmail } from "@/components/actions";
+import { CopyEmail } from "@/components/copy-email";
 
 export const metadata = { alternates: { canonical: "/" } };
 const schema = {
@@ -28,20 +28,21 @@ export default function Home() {
     job = f.experience[0];
   return (
     <main id="main">
-      <link
-        rel="preload"
-        href="/images/accra-phone.webp"
-        as="image"
-        fetchPriority="high"
-        media="(max-width:760px) and (prefers-color-scheme:light)"
-      />
-      <link
-        rel="preload"
-        href="/images/night-phone.webp"
-        as="image"
-        fetchPriority="high"
-        media="(max-width:760px) and (prefers-color-scheme:dark)"
-      />
+      {(["light", "dark"] as const).map((scheme) => (
+        <link
+          key={scheme}
+          rel="preload"
+          as="image"
+          type="image/avif"
+          fetchPriority="high"
+          href={
+            scheme === "dark"
+              ? "/images/night-phone.avif"
+              : "/images/accra-phone.avif"
+          }
+          media={`(max-width:760px) and (prefers-color-scheme:${scheme})`}
+        />
+      ))}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -58,11 +59,11 @@ export default function Home() {
         <div className="wrap heroText">
           <div className="location">
             <img
-              src="/images/prince-112.webp"
+              src="/images/prince-64.webp"
               width={62}
               height={62}
-              fetchPriority="high"
-              srcSet="/images/prince-224.webp 2x"
+              srcSet="/images/prince-64.webp 1x, /images/prince-128.webp 2x, /images/prince-192.webp 3x"
+              decoding="async"
               alt="Prince Owusu"
             />
             <MapPin />
@@ -194,7 +195,10 @@ export default function Home() {
               {f.email}
             </a>
             <div className="links">
-              <CopyEmail email={f.email} />
+              <CopyEmail
+                email={f.email}
+                className={buttonVariants({ variant: "outline", size: "lg" })}
+              />
               <a tabIndex={0} className="link" href={f.linkedin}>
                 LinkedIn <ArrowUpRight />
               </a>

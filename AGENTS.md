@@ -18,7 +18,7 @@ Use the shadcn [Rhea preset](https://ui.shadcn.com/create?preset=b27GcrRo) with 
 
 - Edit public facts in `config/facts.json`. Preserve project slugs and the CV URL. Check each proof link signed out. Keep education in progress until official conferral.
 - The Next.js App Router lives in `app/`. Reuse `components/`, the Inter typography and tokens in `app/globals.css`, Lucide icons, the Radix-based shadcn sheet and `next-themes`.
-- Use optimized exports in `public/images/`, the vector `public/mark.svg`, favicon and `public/social.jpg`. Every file under `public/` is accessible by URL.
+- Follow [performance and export checks](docs/performance.md) when changing fonts, imagery or client bundles. Use optimized exports in `public/images/`, the vector `public/mark.svg`, favicon and `public/social.jpg`. Every file under `public/` is accessible by URL.
 - Keep `components/coast.ts` aligned with the 1500 × 600 day and night artwork. The phone crop starts at x=844 of the 1983 px master. After changing the crop, inspect the beacon and shoreline on phones and desktops. Use `components/motion.tsx` for motion preferences and visibility, `app/motion.css` for interaction feedback and `components/covers.css` for the real screenshot layers. Check pause, reduced motion and static posters on every project.
 - Keep the root README focused on Prince. Update the generators in `scripts/` for changes to wording or layout. Regenerate affected outputs with `npm run cv` and `npm run readme`. Review the rendered PDF and Markdown before staging.
 

@@ -89,7 +89,7 @@ test("no unfinished public copy, private records or geotag metadata", () => {
   })) {
     if (!name.isFile()) continue;
     const path = name.parentPath + "/" + name.name;
-    assert.match(name.name, /\.(webp|png|jpg|svg|pdf)$/);
+    assert.match(name.name, /\.(avif|webp|png|jpg|svg|pdf)$/);
     if (name.name.endsWith(".pdf")) assert.equal(name.name, f.cv.slice(1));
     else
       assert(

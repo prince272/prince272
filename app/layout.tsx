@@ -6,7 +6,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 const inter = localFont({
-  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  src: "./fonts/inter-latin.woff2",
   variable: "--inter",
   weight: "100 900",
   display: "swap",
@@ -69,7 +69,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <a tabIndex={0} className="skip" href="#main">
             Skip to content
           </a>
-          <Header />
+          <Header name={f.name} cv={f.cv} />
           {children}
         </ThemeProvider>
       </body>
